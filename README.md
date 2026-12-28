@@ -73,7 +73,12 @@ The public catalogue includes a stock-status filter. Unavailable listings remain
 
 ## Deploy
 
-Import this repository into Vercel or Netlify. Use `npm run build` as the build command and `dist` as the output directory.
+Deployment presets are included for both supported static hosts:
+
+- **Vercel:** import the repository; `vercel.json` sets the Vite build command, `dist` output and SPA fallback.
+- **Netlify:** import the repository; `netlify.toml` sets the Vite build command, `dist` publish directory and SPA fallback.
+
+No host account, production domain or deployment credentials are stored in this repository. Connect the repository in your chosen host account to publish it. After the first deployment, configure the canonical URL, sitemap and Search Console steps above using the real HTTPS domain.
 
 This is a static showcase and enquiry website. Product availability is indicative and must be confirmed directly with the farm.
 
@@ -87,3 +92,15 @@ GitHub Actions runs the production build on pushes and pull requests targeting `
 The site includes a keyboard skip link, visible focus indicators, labelled catalogue controls, and touch-friendly mobile controls. The product detail dialog moves focus to its close control, keeps Tab navigation inside the dialog, closes with Escape, and returns focus to the product control that opened it. The mobile navigation can also be dismissed with Escape. Reduced-motion preferences are respected by the stylesheet.
 
 Before launch, perform a manual keyboard-only check and test the deployed site with a screen reader and an automated accessibility checker. This code-level refinement is not a substitute for testing with assistive technology on the final deployed site.
+
+
+## Production readiness checklist
+
+- [ ] Confirm the WhatsApp number, second contact number, email and farm address with the business.
+- [ ] Confirm every product name, price, description and availability.
+- [ ] Replace representative catalogue images with farm-approved specimen photographs where available.
+- [ ] Test WhatsApp enquiries, Instagram, YouTube and map links on a real phone.
+- [ ] Complete a keyboard-only and screen-reader check on the deployed site.
+- [ ] Connect the repository to Vercel or Netlify and confirm the production build.
+- [ ] Add the real production domain to canonical metadata and publish a sitemap.
+- [ ] Check the deployed page title, social preview image and LocalBusiness structured data.
