@@ -21,9 +21,10 @@ function whatsappLink(message: string) {
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
 }
 
-function FishPhoto({ fish, className = "" }: { fish: FishType; className?: string }) {
+function FishPhoto({ fish, className = "", src }: { fish: FishType; className?: string; src?: string }) {
   const [failed, setFailed] = useState(false);
-  useEffect(() => setFailed(false), [fish.image]);
+  const photoSrc = src ?? fish.image;
+  useEffect(() => setFailed(false), [photoSrc]);
   return (
     <div className={`fish-photo ${className}`} data-illustrative={fish.imageIsIllustrative}>
       {failed ? (
@@ -31,7 +32,7 @@ function FishPhoto({ fish, className = "" }: { fish: FishType; className?: strin
           <Fish size={34} strokeWidth={1.3} /><span>Photo coming soon</span>
         </div>
       ) : (
-        <img src={fish.image} alt={fish.name} loading="lazy" decoding="async" onError={() => setFailed(true)} />
+        <img src={photoSrc} alt={`${fish.name} — ${fish.imageIsIllustrative ? "representative" : "farm"} photo`} loading="lazy" decoding="async" onError={() => setFailed(true)} />
       )}
       {fish.imageIsIllustrative && <span className="photo-disclaimer">Representative image</span>}
     </div>
@@ -43,6 +44,7 @@ function App() {
   const [activeCategory, setActiveCategory] = useState("All fish");
   const [search, setSearch] = useState("");
   const [selectedFish, setSelectedFish] = useState<FishType | null>(null);
+  const [selectedPhoto, setSelectedPhoto] = useState(0);
 
   const filteredFish = useMemo(() => fishCollection.filter((fish) => {
     const matchesCategory = activeCategory === "All fish" || fish.category === activeCategory;
@@ -69,6 +71,8 @@ function App() {
     ["Home", "#home"], ["Our fish", "#fish"], ["Our farm", "#farm"],
     ["About", "#about"], ["Gallery", "#gallery"], ["Fish care", "#care"], ["Contact", "#contact"],
   ];
+
+  const openFishDetails = (fish: FishType) => { setSelectedFish(fish); setSelectedPhoto(0); };
 
   const enquire = (fish: FishType) => {
     window.open(whatsappLink(`Hello Midhula Farm Hut! I'm interested in ${fish.name}. Please share current availability, pricing and delivery details.`), "_blank", "noopener,noreferrer");
@@ -147,7 +151,7 @@ function App() {
             <p className="results-count" role="status" aria-live="polite">Showing {filteredFish.length} {filteredFish.length === 1 ? "result" : "results"}{activeCategory !== "All fish" ? ` in ${activeCategory}` : ""}{search.trim() ? ` for “${search.trim()}”` : ""}.</p>
             <div className="fish-grid" aria-label="Fish catalogue results">
               {filteredFish.map((fish) => <article className="fish-card" key={fish.id}>
-                <button className="fish-image-button" onClick={() => setSelectedFish(fish)} aria-label={`View ${fish.name} details`}>
+                <button className="fish-image-button" onClick={() => openFishDetails(fish)} aria-label={`View ${fish.name} details`}>
                   <FishPhoto fish={fish} />
                   <span className="fish-tag">{fish.tag}</span><span className="image-arrow"><ArrowUpRight size={18} /></span>
                 </button>
@@ -234,8 +238,21 @@ function App() {
       {selectedFish && <div className="modal-backdrop" role="presentation" onClick={() => setSelectedFish(null)}>
         <div className="fish-modal" role="dialog" aria-modal="true" aria-labelledby="fish-modal-title" onClick={(event) => event.stopPropagation()}>
           <button className="modal-close" type="button" onClick={() => setSelectedFish(null)} aria-label="Close fish details"><X /></button>
-          <FishPhoto fish={selectedFish} className="fish-modal-photo" />
-          <div className="modal-content"><div className="eyebrow"><span /> {selectedFish.category}</div><h2 id="fish-modal-title">{selectedFish.name}</h2><p>{selectedFish.description}</p><div className="modal-price">{selectedFish.price}<span>{selectedFish.availability}</span></div><button className="button button-primary modal-enquire" onClick={() => enquire(selectedFish)}><MessageCircle size={17} /> Enquire on WhatsApp <ArrowUpRight size={16} /></button></div>
+          <div className="modal-gallery">
+            <FishPhoto fish={selectedFish} src={[selectedFish.image, ...(selectedFish.galleryImages ?? [])][selectedPhoto]} className="fish-modal-photo" />
+            {([selectedFish.image, ...(selectedFish.galleryImages ?? [])].length > 1) && <div className="photo-thumbnails" aria-label="Product photos">
+              {[selectedFish.image, ...(selectedFish.galleryImages ?? [])].map((photo, index) => <button key={photo + index} type="button" className={selectedPhoto === index ? "photo-thumbnail active" : "photo-thumbnail"} onClick={() => setSelectedPhoto(index)} aria-label={`Show product photo ${index + 1}`} aria-pressed={selectedPhoto === index}><img src={photo} alt="" loading="lazy" /></button>)}
+            </div>}
+          </div>
+          <div className="modal-content">
+            <div className="eyebrow"><span /> {selectedFish.category}</div>
+            <h2 id="fish-modal-title">{selectedFish.name}</h2>
+            <p>{selectedFish.description}</p>
+            <div className="detail-facts"><div><span>Collection</span><strong>{selectedFish.tag}</strong></div><div><span>Availability</span><strong className={selectedFish.availability === "Limited" ? "detail-limited" : ""}>{selectedFish.availability}</strong></div></div>
+            <div className="modal-price"><span className="detail-price-label">Listed price</span><strong>{selectedFish.price}</strong></div>
+            <p className="detail-note">Price and stock can change. Please confirm the exact specimen, current price and delivery options with the farm.</p>
+            <button className="button button-primary modal-enquire" onClick={() => enquire(selectedFish)}><MessageCircle size={17} /> Ask about this fish <ArrowUpRight size={16} /></button>
+          </div>
         </div>
       </div>}
     </div>
