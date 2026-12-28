@@ -110,3 +110,8 @@ Before launch, perform a manual keyboard-only check and test the deployed site w
 ## Phase 2 – Shared layout
 
 The shared site shell includes a sticky responsive header, brand link, desktop and mobile navigation, contact call-to-action, social/contact footer, floating WhatsApp link and an accessible back-to-top control that appears after scrolling. The mobile menu closes after navigation and supports Escape; focus indicators and reduced-motion preferences are respected. The WhatsApp and back-to-top controls remain separate so both actions are easy to reach on mobile.
+
+
+## Visual theme – aquatic palette
+
+The website uses a 60/30/10 visual balance: approximately 60% clean white surfaces, 30% sky-blue backgrounds and supporting accents, and 10% goldfish-orange highlights for primary actions, badges and important interactive elements. The palette is shared across the header, hero, catalogue, farm and gallery sections, contact area, product dialog and footer.
