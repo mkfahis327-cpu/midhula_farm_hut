@@ -20,3 +20,37 @@
 .fish-modal-photo{position:relative!important;inset:auto!important;min-height:360px}
 .fish-modal-photo .fish-photo-fallback{min-height:360px}
 @media(max-width:760px){.fish-modal-photo,.fish-modal-photo .fish-photo-fallback{min-height:220px}}
+
+
+/* Phase 1 – Step 5: richer product detail experience */
+.fish-modal{grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);width:min(860px,100%);max-height:min(90vh,760px)}
+.modal-gallery{min-width:0;display:flex;flex-direction:column;background:#dce9e2}
+.fish-modal-photo{position:relative!important;inset:auto!important;flex:1;min-height:340px;max-height:520px}
+.fish-modal-photo .fish-photo-fallback{min-height:340px}
+.photo-thumbnails{display:flex;gap:9px;padding:12px;background:#edf3ee;overflow-x:auto}
+.photo-thumbnail{flex:0 0 64px;width:64px;height:54px;padding:0;border:2px solid transparent;background:#d4e3dc;overflow:hidden;cursor:pointer}
+.photo-thumbnail.active{border-color:#168879}
+.photo-thumbnail img{width:100%;height:100%;object-fit:cover;display:block}
+.photo-thumbnail:focus-visible{outline:3px solid #45bda7;outline-offset:2px}
+.modal-content{min-width:0;padding:42px 34px}
+.modal-content h2{overflow-wrap:anywhere}
+.detail-facts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px}
+.detail-facts>div{padding:12px;background:#edf3ee;display:flex;flex-direction:column;gap:7px;min-width:0}
+.detail-facts span,.detail-price-label{font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:#81918e}
+.detail-facts strong{font-size:11px;color:#24494b;overflow-wrap:anywhere}
+.detail-facts .detail-limited{color:#b47d38}
+.modal-price{align-items:center;margin-top:14px;padding-top:15px}
+.modal-price strong{font-size:19px;color:#173f41}
+.detail-note{font-size:10px!important;color:#81918e!important;margin:12px 0 0!important}
+.modal-enquire{min-height:49px}
+@media(max-width:760px){
+  .fish-modal{grid-template-columns:1fr;max-width:460px;max-height:88svh;overflow-y:auto}
+  .modal-gallery{flex:none}
+  .fish-modal-photo{height:235px;min-height:235px;max-height:235px;flex:none}
+  .fish-modal-photo .fish-photo-fallback{min-height:235px}
+  .modal-content{padding:23px 22px 25px}
+  .modal-content h2{font-size:29px;margin:10px 0}
+  .detail-facts{margin-top:17px}
+  .photo-thumbnails{padding:9px}
+  .photo-thumbnail{flex-basis:58px;width:58px;height:48px}
+}
