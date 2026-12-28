@@ -231,7 +231,7 @@ function App() {
 
         <section className="farm-section section-pad" id="farm">
           <div className="container farm-grid">
-            <div className="farm-photo-wrap"><img src={image.farm} alt="Ornamental fish swimming in a freshwater aquarium" loading="lazy" /><div className="photo-caption"><Waves size={16} /> A closer look at aquatic life</div></div>
+            <div className="farm-photo-wrap"><img src={image.farm} alt="Ornamental fish swimming in a freshwater aquarium" loading="lazy" decoding="async" /><div className="photo-caption"><Waves size={16} /> A closer look at aquatic life</div></div>
             <div className="farm-copy">
               <div className="eyebrow light"><span /> A LOOK INTO OUR WORLD</div>
               <h2>Raised with care.<br /><em>Shared with joy.</em></h2>
