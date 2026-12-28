@@ -40,6 +40,19 @@ npm run preview
 4. The YouTube channel, farm address, map directions and email are prefilled from the business website. Confirm these details before production.
 5. Confirm all business contact details and shipping information.
 
+## Updating the fish catalogue
+
+The catalogue is maintained in `src/data/fish.ts`; this MVP does not have an admin dashboard or database.
+
+To update a listing:
+1. Edit the matching item in `fishCollection`.
+2. Update its `price`, `description`, `tag` and `availability` fields using confirmed information from the farm.
+3. Set `availability` to one of the supported values: `"Enquire"`, `"Limited"` or `"Currently unavailable"`.
+4. Add only farm-approved image URLs to `image` and `galleryImages`. Set `imageIsIllustrative` to `false` only when the image genuinely shows the listed farm specimen or product.
+5. Run `npm run build` and commit the changes.
+
+The public catalogue includes a stock-status filter. Unavailable listings remain visible so customers can ask about future availability. WhatsApp enquiries are not orders and do not reserve stock. Confirm stock, price, specimen and delivery details directly before accepting an order.
+
 ## Deploy
 
 Import this repository into Vercel or Netlify. Use `npm run build` as the build command and `dist` as the output directory.
