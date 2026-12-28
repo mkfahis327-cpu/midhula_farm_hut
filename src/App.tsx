@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
-  ArrowDown, ArrowRight, ArrowUpRight, Fish,
+  ArrowDown, ArrowRight, ArrowUp, ArrowUpRight, Fish,
   Instagram, Leaf, MapPin, Menu, MessageCircle, Play, Search,
   ShieldCheck, Sparkles, Waves, X, Youtube,
 } from "lucide-react";
@@ -41,6 +41,7 @@ function FishPhoto({ fish, className = "", src }: { fish: FishType; className?: 
 
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [showBackToTop, setShowBackToTop] = useState(false);
   const [activeCategory, setActiveCategory] = useState("All fish");
   const [availabilityFilter, setAvailabilityFilter] = useState("All status");
   const [search, setSearch] = useState("");
@@ -119,6 +120,13 @@ function App() {
       modalOpenerRef.current?.focus();
     };
   }, [selectedFish]);
+
+  useEffect(() => {
+    const updateScrollState = () => setShowBackToTop(window.scrollY > 480);
+    updateScrollState();
+    window.addEventListener("scroll", updateScrollState, { passive: true });
+    return () => window.removeEventListener("scroll", updateScrollState);
+  }, []);
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -338,6 +346,7 @@ function App() {
         <div className="container footer-bottom"><span>© {new Date().getFullYear()} Midhula Farm Hut. All rights reserved.</span><span>Made with care for aquatic life <span className="heart">♥</span></span><a href="#home">Back to top ↑</a></div>
       </footer>
 
+      {showBackToTop && <button className="back-to-top" type="button" onClick={() => window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" })} aria-label="Back to top"><ArrowUp size={19} /></button>}
       <a className="floating-whatsapp" href={whatsappLink("Hello Midhula Farm Hut!")} target="_blank" rel="noreferrer" aria-label="Chat on WhatsApp"><MessageCircle size={23} /><span>Chat with us</span></a>
 
       {selectedFish && <div className="modal-backdrop" role="presentation" onClick={() => setSelectedFish(null)}>
