@@ -13,7 +13,8 @@ A responsive, static React website MVP for Midhula Farm Hut.
 - Enquiry prompts for specimen photos, size, care, delivery or pickup details and optional PIN code
 - WhatsApp enquiry links
 - Instagram and YouTube links
-- Responsive mobile navigation
+- Responsive sticky header, keyboard-accessible mobile navigation and shared footer
+- Floating WhatsApp contact and scroll-aware back-to-top control
 - Search-engine metadata, social sharing previews and LocalBusiness structured data
 - Prioritised hero image loading, lazy-loaded supporting photography and responsive catalogue image sizing
 - No backend, database, authentication, cart or checkout
@@ -104,3 +105,8 @@ Before launch, perform a manual keyboard-only check and test the deployed site w
 - [ ] Connect the repository to Vercel or Netlify and confirm the production build.
 - [ ] Add the real production domain to canonical metadata and publish a sitemap.
 - [ ] Check the deployed page title, social preview image and LocalBusiness structured data.
+
+
+## Phase 2 – Shared layout
+
+The shared site shell includes a sticky responsive header, brand link, desktop and mobile navigation, contact call-to-action, social/contact footer, floating WhatsApp link and an accessible back-to-top control that appears after scrolling. The mobile menu closes after navigation and supports Escape; focus indicators and reduced-motion preferences are respected. The WhatsApp and back-to-top controls remain separate so both actions are easy to reach on mobile.
