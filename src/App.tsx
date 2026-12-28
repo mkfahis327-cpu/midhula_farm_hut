@@ -44,15 +44,29 @@ function App() {
   const [activeCategory, setActiveCategory] = useState("All fish");
   const [availabilityFilter, setAvailabilityFilter] = useState("All status");
   const [search, setSearch] = useState("");
+  const [sortOrder, setSortOrder] = useState("featured");
   const [selectedFish, setSelectedFish] = useState<FishType | null>(null);
   const [selectedPhoto, setSelectedPhoto] = useState(0);
 
-  const filteredFish = useMemo(() => fishCollection.filter((fish) => {
-    const matchesCategory = activeCategory === "All fish" || fish.category === activeCategory;
-    const matchesAvailability = availabilityFilter === "All status" || fish.availability === availabilityFilter;
-    const matchesSearch = `${fish.name} ${fish.category} ${fish.description}`.toLowerCase().includes(search.trim().toLowerCase());
-    return matchesCategory && matchesAvailability && matchesSearch;
-  }), [activeCategory, availabilityFilter, search]);
+  const filteredFish = useMemo(() => {
+    const terms = search.trim().toLocaleLowerCase().split(/\\s+/).filter(Boolean);
+    const results = fishCollection.filter((fish) => {
+      const searchableText = `${fish.name} ${fish.category} ${fish.tag} ${fish.description}`.toLocaleLowerCase();
+      const matchesCategory = activeCategory === "All fish" || fish.category === activeCategory;
+      const matchesAvailability = availabilityFilter === "All status" || fish.availability === availabilityFilter;
+      const matchesSearch = terms.every((term) => searchableText.includes(term));
+      return matchesCategory && matchesAvailability && matchesSearch;
+    });
+    if (sortOrder === "name-asc") return [...results].sort((a, b) => a.name.localeCompare(b.name));
+    if (sortOrder === "name-desc") return [...results].sort((a, b) => b.name.localeCompare(a.name));
+    if (sortOrder === "category") return [...results].sort((a, b) => a.category.localeCompare(b.category) || a.name.localeCompare(b.name));
+    return results;
+  }, [activeCategory, availabilityFilter, search, sortOrder]);
+
+  const categoryCounts = useMemo(() => fishCollection.reduce<Record<string, number>>((counts, fish) => {
+    counts[fish.category] = (counts[fish.category] ?? 0) + 1;
+    return counts;
+  }, {}), []);
 
   useEffect(() => {
     if (!selectedFish) return;
@@ -160,8 +174,11 @@ function App() {
               <p>Every aquarium has a story. Find the aquatic life that belongs in yours.</p>
             </div>
             <div className="catalogue-toolbar">
-              <div className="filter-list">
-                {fishCategories.map((category) => <button type="button" key={category} className={activeCategory === category ? "filter-chip active" : "filter-chip"} aria-pressed={activeCategory === category} onClick={() => setActiveCategory(category)}>{category}</button>)}
+              <div className="filter-list" aria-label="Filter fish by category">
+                {fishCategories.map((category) => {
+                  const count = category === "All fish" ? fishCollection.length : categoryCounts[category] ?? 0;
+                  return <button type="button" key={category} className={activeCategory === category ? "filter-chip active" : "filter-chip"} aria-pressed={activeCategory === category} onClick={() => setActiveCategory(category)}>{category}<span className="filter-count">{count}</span></button>;
+                })}
               </div>
               <div className="catalogue-controls">
                 <label className="availability-filter">Stock status
@@ -169,10 +186,15 @@ function App() {
                     <option>All status</option><option>Enquire</option><option>Limited</option><option>Currently unavailable</option>
                   </select>
                 </label>
-                <label className="search-box"><Search size={17} /><input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search fish..." aria-label="Search fish" />{search && <button type="button" onClick={() => setSearch("")} aria-label="Clear search"><X size={15} /></button>}</label>
+                <label className="search-box"><Search size={17} /><input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search name, type or details..." aria-label="Search fish by name, category, tag or description" />{search && <button type="button" onClick={() => setSearch("")} aria-label="Clear search"><X size={15} /></button>}</label>
+                <label className="sort-filter">Sort
+                  <select value={sortOrder} onChange={(event) => setSortOrder(event.target.value)} aria-label="Sort catalogue results">
+                    <option value="featured">Featured</option><option value="name-asc">Name: A to Z</option><option value="name-desc">Name: Z to A</option><option value="category">Category</option>
+                  </select>
+                </label>
               </div>
             </div>
-            <p className="results-count" role="status" aria-live="polite">Showing {filteredFish.length} {filteredFish.length === 1 ? "result" : "results"}{activeCategory !== "All fish" ? ` in ${activeCategory}` : ""}{availabilityFilter !== "All status" ? ` · ${availabilityFilter}` : ""}{search.trim() ? ` for “${search.trim()}”` : ""}.</p>
+            <p className="results-count" role="status" aria-live="polite">Showing {filteredFish.length} of {fishCollection.length} listings{activeCategory !== "All fish" ? ` · ${activeCategory}` : ""}{availabilityFilter !== "All status" ? ` · ${availabilityFilter}` : ""}{search.trim() ? ` · matching “${search.trim()}”` : ""}.</p>
             <div className="fish-grid" aria-label="Fish catalogue results">
               {filteredFish.map((fish) => <article className="fish-card" key={fish.id}>
                 <button className="fish-image-button" onClick={() => openFishDetails(fish)} aria-label={`View ${fish.name} details`}>
