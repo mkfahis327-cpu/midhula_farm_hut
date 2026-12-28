@@ -45,3 +45,7 @@ npm run preview
 Import this repository into Vercel or Netlify. Use `npm run build` as the build command and `dist` as the output directory.
 
 This is a static showcase and enquiry website. Product availability is indicative and must be confirmed directly with the farm.
+
+## Continuous integration
+
+GitHub Actions runs the production build on pushes and pull requests targeting `main` or `master`.
