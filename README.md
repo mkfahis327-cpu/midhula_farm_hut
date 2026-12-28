@@ -116,7 +116,7 @@ The shared site shell includes a sticky responsive header, brand link, desktop a
 
 ## Visual theme – aquatic palette
 
-The website uses a 60/30/10 visual balance: approximately 60% clean white surfaces, 30% sky-blue backgrounds and supporting accents, and 10% goldfish-orange highlights for primary actions, badges and important interactive elements. The palette is shared across the header, hero, catalogue, farm and gallery sections, contact area, product dialog and footer.
+The website uses a restrained 60/30/10 visual balance: approximately 60% white surfaces, 30% deep ocean-blue and blue-grey structure, and 10% goldfish-orange highlights for primary actions, badges and important interactive elements. The palette is shared across the header, hero, catalogue, farm and gallery sections, contact area, product dialog and footer. Bright sky blue is not used as the primary brand blue.
 
 
 ## Visual theme
@@ -133,3 +133,12 @@ Visitors can switch between light and dark themes using the theme control in the
 ## English and Malayalam coverage
 
 The header language switch changes the visible site interface between English and Malayalam. Translations cover navigation, homepage content, catalogue categories and filters, stock labels, search and sorting controls, product cards and detail dialogs, photo notices, farm/about sections, gallery links, fish-care guidance, contact labels, footer and WhatsApp product enquiry field labels. Product and variety names, prices, contact details and social handles remain unchanged so customers can identify listings accurately. The chosen language is saved separately from the light/dark theme preference. Review Malayalam wording with the business before launch, especially fish-care terminology and any farm-specific claims.
+
+
+## Phase 2 – completion and release acceptance
+
+Phase 2 delivers the shared responsive site shell, ocean-blue and goldfish-orange visual system, persistent light/dark appearance, English/Malayalam interface, catalogue discovery and enquiry experience, keyboard-accessible navigation and product dialog, SEO metadata and domain-aware sitemap generation, and Vercel/Netlify hosting presets. The theme switch also updates the browser theme colour, while the language switch updates the document language.
+
+Automated release checks run the TypeScript/Vite production build both with and without a sample HTTPS `SITE_URL`, and verify that the canonical URL, sitemap file and `robots.txt` sitemap directive are generated for the sample domain. The sample domain is used only in CI and is not a production domain.
+
+The following remain external launch sign-offs, not unfinished source-code features: connect the hosting account and publish the site; supply the real production domain and configure `SITE_URL`; confirm business contact details and all product prices/stock; replace representative catalogue images with farm-approved photographs where available; review Malayalam copy with the business; and perform final real-device, browser and assistive-technology checks on the deployed website. Do not describe the site as publicly deployed until the hosting provider confirms a successful deployment.
