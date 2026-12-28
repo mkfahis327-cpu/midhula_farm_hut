@@ -197,10 +197,10 @@ function App() {
     const message = [
       "Hello Midhula Farm Hut! I'd like to enquire about a fish listing.",
       "",
-      `Product: ${fish.name}`,
-      `Category: ${fish.category}`,
-      `Listed price: ${fish.price}`,
-      `Displayed stock status: ${fish.availability}`,
+      `${tr("Product", "ഉൽപ്പന്നം")}: ${fish.name}`,
+      `${tr("Category", "വിഭാഗം")}: ${categoryLabel(fish.category)}`,
+      `${tr("Listed price", "പട്ടികപ്പെടുത്തിയ വില")}: ${fish.price}`,
+      `${tr("Displayed stock status", "പ്രദർശിപ്പിച്ച ലഭ്യത")}: ${availabilityLabel(fish.availability)}`,
       "",
       availabilityRequest,
       "Could you also share an actual photo/video of the available specimen, its size, care requirements and delivery or pickup options?",
@@ -228,7 +228,7 @@ function App() {
           {navLinks.map(([label, href]) => <a key={href} href={href} onClick={closeMenu}>{label}</a>)}
           <a className="nav-mobile-cta" href="#contact" onClick={closeMenu}>{tr("Talk to us", "ഞങ്ങളോട് സംസാരിക്കൂ")} <ArrowUpRight size={15} /></a>
         </nav>
-        <div className="header-actions"><button className="language-toggle" type="button" onClick={() => setLanguage((current) => current === "en" ? "ml" : "en")} aria-label={tr("Switch to Malayalam", "Switch to English")} title={tr("Switch language", "ഭാഷ മാറ്റുക")}>{language === "en" ? "മലയാളം" : "English"}</button><button className="theme-toggle" type="button" onClick={() => setTheme((current) => current === "light" ? "dark" : "light")} aria-label={`Switch to ${theme === "light" ? "dark" : "light"} theme`} aria-pressed={theme === "dark"} title={`Switch to ${theme === "light" ? "dark" : "light"} theme`}>{theme === "light" ? <Moon size={17} /> : <Sun size={17} />}<span>{theme === "light" ? "Dark" : "Light"}</span></button><a className="header-cta" href="#contact">Let&apos;s talk <ArrowUpRight size={15} /></a></div>
+        <div className="header-actions"><button className="language-toggle" type="button" onClick={() => setLanguage((current) => current === "en" ? "ml" : "en")} aria-label={tr("Switch to Malayalam", "Switch to English")} title={tr("Switch language", "ഭാഷ മാറ്റുക")}>{language === "en" ? "മലയാളം" : "English"}</button><button className="theme-toggle" type="button" onClick={() => setTheme((current) => current === "light" ? "dark" : "light")} aria-label={`Switch to ${theme === "light" ? "dark" : "light"} theme`} aria-pressed={theme === "dark"} title={`Switch to ${theme === "light" ? "dark" : "light"} theme`}>{theme === "light" ? <Moon size={17} /> : <Sun size={17} />}<span>{theme === "light" ? "Dark" : "Light"}</span></button><a className="header-cta" href="#contact">{tr("Let’s talk", "സംസാരിക്കാം")} <ArrowUpRight size={15} /></a></div>
         <button ref={menuToggleRef} className="menu-toggle" type="button" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? "Close navigation" : "Open navigation"} aria-expanded={menuOpen} aria-controls="primary-navigation">
           {menuOpen ? <X /> : <Menu />}
         </button>
