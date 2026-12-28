@@ -21,6 +21,23 @@ function whatsappLink(message: string) {
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
 }
 
+function FishPhoto({ fish, className = "" }: { fish: FishType; className?: string }) {
+  const [failed, setFailed] = useState(false);
+  useEffect(() => setFailed(false), [fish.image]);
+  return (
+    <div className={`fish-photo ${className}`} data-illustrative={fish.imageIsIllustrative}>
+      {failed ? (
+        <div className="fish-photo-fallback" role="img" aria-label={`Photo unavailable for ${fish.name}`}>
+          <Fish size={34} strokeWidth={1.3} /><span>Photo coming soon</span>
+        </div>
+      ) : (
+        <img src={fish.image} alt={fish.name} loading="lazy" decoding="async" onError={() => setFailed(true)} />
+      )}
+      {fish.imageIsIllustrative && <span className="photo-disclaimer">Representative image</span>}
+    </div>
+  );
+}
+
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeCategory, setActiveCategory] = useState("All fish");
@@ -131,7 +148,7 @@ function App() {
             <div className="fish-grid" aria-label="Fish catalogue results">
               {filteredFish.map((fish) => <article className="fish-card" key={fish.id}>
                 <button className="fish-image-button" onClick={() => setSelectedFish(fish)} aria-label={`View ${fish.name} details`}>
-                  <img src={fish.image} alt={fish.name} loading="lazy" />
+                  <FishPhoto fish={fish} />
                   <span className="fish-tag">{fish.tag}</span><span className="image-arrow"><ArrowUpRight size={18} /></span>
                 </button>
                 <div className="fish-card-body">
@@ -217,7 +234,7 @@ function App() {
       {selectedFish && <div className="modal-backdrop" role="presentation" onClick={() => setSelectedFish(null)}>
         <div className="fish-modal" role="dialog" aria-modal="true" aria-labelledby="fish-modal-title" onClick={(event) => event.stopPropagation()}>
           <button className="modal-close" type="button" onClick={() => setSelectedFish(null)} aria-label="Close fish details"><X /></button>
-          <img src={selectedFish.image} alt={selectedFish.name} />
+          <FishPhoto fish={selectedFish} className="fish-modal-photo" />
           <div className="modal-content"><div className="eyebrow"><span /> {selectedFish.category}</div><h2 id="fish-modal-title">{selectedFish.name}</h2><p>{selectedFish.description}</p><div className="modal-price">{selectedFish.price}<span>{selectedFish.availability}</span></div><button className="button button-primary modal-enquire" onClick={() => enquire(selectedFish)}><MessageCircle size={17} /> Enquire on WhatsApp <ArrowUpRight size={16} /></button></div>
         </div>
       </div>}
