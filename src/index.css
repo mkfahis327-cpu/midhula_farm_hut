@@ -59,3 +59,13 @@
 
 .photo-count{padding:0 12px 10px;background:#edf3ee;color:#718782;font-size:9px;letter-spacing:.03em;text-align:right}
 @media(max-width:760px){.photo-count{font-size:8px;padding:0 9px 9px}}
+
+/* Phase 1 – Step 6: catalogue stock-status controls */
+.catalogue-controls{display:flex;align-items:center;justify-content:flex-end;gap:12px;min-width:0}
+.availability-filter{display:flex;align-items:center;gap:8px;color:#718784;font-size:9px;white-space:nowrap}
+.availability-filter select{height:38px;max-width:175px;padding:0 10px;border:1px solid #d6e1db;background:#f8faf7;color:#345b58;font-size:10px}
+.availability-filter select:focus-visible{outline:3px solid #45bda7;outline-offset:2px}
+.availability.unavailable{color:#a45c59}
+.availability.unavailable:before{background:#c97870}
+.detail-facts .detail-unavailable{color:#a45c59}
+@media(max-width:760px){.catalogue-controls{align-items:stretch;flex-direction:column;gap:9px}.availability-filter{justify-content:space-between}.availability-filter select{flex:1;max-width:none}.catalogue-controls .search-box{width:100%}}
