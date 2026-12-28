@@ -14,9 +14,7 @@ export const fishCategories = [
   "Guppies",
   "Bettas",
   "Livebearers",
-  "Cichlids",
   "Shrimps",
-  "Aquatic plants",
 ];
 
 export const fishCollection: Fish[] = [
