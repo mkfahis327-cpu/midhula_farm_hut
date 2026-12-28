@@ -115,3 +115,8 @@ The shared site shell includes a sticky responsive header, brand link, desktop a
 ## Visual theme – aquatic palette
 
 The website uses a 60/30/10 visual balance: approximately 60% clean white surfaces, 30% sky-blue backgrounds and supporting accents, and 10% goldfish-orange highlights for primary actions, badges and important interactive elements. The palette is shared across the header, hero, catalogue, farm and gallery sections, contact area, product dialog and footer.
+
+
+## Visual theme
+
+The interface uses a restrained aquatic palette: white as the primary surface, deep ocean blue for structure and navigation, and goldfish orange for key calls to action and small highlights. The catalogue and gallery sit on soft blue-grey section backgrounds, while product cards use rounded white surfaces and subtle shadows for clearer separation. The layout adapts to tablet and mobile screens with a two-column fish catalogue on phones.
