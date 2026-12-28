@@ -80,3 +80,10 @@ This is a static showcase and enquiry website. Product availability is indicativ
 ## Continuous integration
 
 GitHub Actions runs the production build on pushes and pull requests targeting `main` or `master`. The workflow uses npm install so a lockfile is not required for this starter commit.
+
+
+## Accessibility and mobile interaction
+
+The site includes a keyboard skip link, visible focus indicators, labelled catalogue controls, and touch-friendly mobile controls. The product detail dialog moves focus to its close control, keeps Tab navigation inside the dialog, closes with Escape, and returns focus to the product control that opened it. The mobile navigation can also be dismissed with Escape. Reduced-motion preferences are respected by the stylesheet.
+
+Before launch, perform a manual keyboard-only check and test the deployed site with a screen reader and an automated accessibility checker. This code-level refinement is not a substitute for testing with assistive technology on the final deployed site.
