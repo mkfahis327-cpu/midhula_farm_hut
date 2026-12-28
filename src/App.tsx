@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
-  ArrowDown, ArrowRight, ArrowUp, ArrowUpRight, Fish,
+  ArrowDown, ArrowRight, ArrowUp, ArrowUpRight, Fish, Moon, Sun,
   Instagram, Leaf, MapPin, Menu, MessageCircle, Play, Search,
   ShieldCheck, Sparkles, Waves, X, Youtube,
 } from "lucide-react";
@@ -41,6 +41,13 @@ function FishPhoto({ fish, className = "", src }: { fish: FishType; className?: 
 
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [theme, setTheme] = useState<"light" | "dark">(() => {
+    try {
+      const saved = window.localStorage.getItem("midhula-theme");
+      if (saved === "light" || saved === "dark") return saved;
+    } catch { /* Storage may be unavailable; use the device preference. */ }
+    return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  });
   const [showBackToTop, setShowBackToTop] = useState(false);
   const [activeCategory, setActiveCategory] = useState("All fish");
   const [availabilityFilter, setAvailabilityFilter] = useState("All status");
@@ -122,6 +129,12 @@ function App() {
   }, [selectedFish]);
 
   useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    document.documentElement.style.colorScheme = theme;
+    try { window.localStorage.setItem("midhula-theme", theme); } catch { /* Theme still works for this visit. */ }
+  }, [theme]);
+
+  useEffect(() => {
     const updateScrollState = () => setShowBackToTop(window.scrollY > 480);
     updateScrollState();
     window.addEventListener("scroll", updateScrollState, { passive: true });
@@ -192,7 +205,7 @@ function App() {
           {navLinks.map(([label, href]) => <a key={href} href={href} onClick={closeMenu}>{label}</a>)}
           <a className="nav-mobile-cta" href="#contact" onClick={closeMenu}>Talk to us <ArrowUpRight size={15} /></a>
         </nav>
-        <a className="header-cta" href="#contact">Let's talk <ArrowUpRight size={15} /></a>
+        <div className="header-actions"><button className="theme-toggle" type="button" onClick={() => setTheme((current) => current === "light" ? "dark" : "light")} aria-label={`Switch to ${theme === "light" ? "dark" : "light"} theme`} aria-pressed={theme === "dark"} title={`Switch to ${theme === "light" ? "dark" : "light"} theme`}>{theme === "light" ? <Moon size={17} /> : <Sun size={17} />}<span>{theme === "light" ? "Dark" : "Light"}</span></button><a className="header-cta" href="#contact">Let&apos;s talk <ArrowUpRight size={15} /></a></div>
         <button ref={menuToggleRef} className="menu-toggle" type="button" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? "Close navigation" : "Open navigation"} aria-expanded={menuOpen} aria-controls="primary-navigation">
           {menuOpen ? <X /> : <Menu />}
         </button>
