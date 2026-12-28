@@ -15,6 +15,7 @@ export const fishCategories = [
   "Bettas",
   "Livebearers",
   "Shrimps",
+  "Crayfish",
 ];
 
 export const fishCollection: Fish[] = [
@@ -81,7 +82,7 @@ export const fishCollection: Fish[] = [
   {
     id: 7,
     name: "Electric Blue Crayfish",
-    category: "Shrimps",
+    category: "Crayfish",
     description: "A striking freshwater invertebrate. Confirm current availability, size and suitable housing before purchase.",
     image: "https://images.unsplash.com/photo-1524704654690-b56c05c78a00?auto=format&fit=crop&w=900&q=85",
     tag: "Exotic invertebrate",
