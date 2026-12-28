@@ -142,3 +142,10 @@ Phase 2 delivers the shared responsive site shell, ocean-blue and goldfish-orang
 Automated release checks run the TypeScript/Vite production build both with and without a sample HTTPS `SITE_URL`, and verify that the canonical URL, sitemap file and `robots.txt` sitemap directive are generated for the sample domain. The sample domain is used only in CI and is not a production domain.
 
 The following remain external launch sign-offs, not unfinished source-code features: connect the hosting account and publish the site; supply the real production domain and configure `SITE_URL`; confirm business contact details and all product prices/stock; replace representative catalogue images with farm-approved photographs where available; review Malayalam copy with the business; and perform final real-device, browser and assistive-technology checks on the deployed website. Do not describe the site as publicly deployed until the hosting provider confirms a successful deployment.
+
+
+## Phase 3 – Business content and production launch
+
+Phase 3 adds an automated content validation command (`npm run check:content`) and CI coverage for catalogue integrity, business metadata, enquiry integration, the production build, canonical URL, sitemap and robots output. The validator deliberately prevents illustrative catalogue photos from being marked as verified farm photos without an explicit review.
+
+The detailed handover and deployment runbook is in [docs/PHASE3_LAUNCH_CHECKLIST.md](docs/PHASE3_LAUNCH_CHECKLIST.md). Genuine product photography, final prices and stock, business approval, Malayalam proofreading, hosting account access and the real production domain are external inputs. The website must not be described as launched until the chosen host confirms a successful deployment and the production URL is verified.
