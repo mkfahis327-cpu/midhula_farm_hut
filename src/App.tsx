@@ -94,10 +94,10 @@ function App() {
         }
         const first = focusable[0];
         const last = focusable[focusable.length - 1];
-        if (event.shiftKey && (document.activeElement === first || document.activeElement === modal)) {
+        if (event.shiftKey && (document.activeElement === first || document.activeElement === modal || !modal.contains(document.activeElement))) {
           event.preventDefault();
           last.focus();
-        } else if (!event.shiftKey && document.activeElement === last) {
+        } else if (!event.shiftKey && (document.activeElement === last || !modal.contains(document.activeElement))) {
           event.preventDefault();
           first.focus();
         }
@@ -169,6 +169,7 @@ function App() {
 
   return (
     <div className="site-shell">
+      <a className="skip-link" href="#main-content">Skip to main content</a>
       <div className="announcement">
         <span className="announcement-dot" /> A little world beneath the water
         <span className="announcement-right">Fresh enquiries welcome <ArrowUpRight size={13} /></span>
