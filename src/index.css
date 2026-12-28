@@ -54,3 +54,8 @@
   .photo-thumbnails{padding:9px}
   .photo-thumbnail{flex-basis:58px;width:58px;height:48px}
 }
+
+/* Phase 1 – Step 5: accessible product gallery controls */
+
+.photo-count{padding:0 12px 10px;background:#edf3ee;color:#718782;font-size:9px;letter-spacing:.03em;text-align:right}
+@media(max-width:760px){.photo-count{font-size:8px;padding:0 9px 9px}}
