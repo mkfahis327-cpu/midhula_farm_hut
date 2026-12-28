@@ -49,7 +49,7 @@ function App() {
   const [selectedPhoto, setSelectedPhoto] = useState(0);
 
   const filteredFish = useMemo(() => {
-    const terms = search.trim().toLocaleLowerCase().split(/\\s+/).filter(Boolean);
+    const terms = search.trim().toLocaleLowerCase().split(/\s+/).filter(Boolean);
     const results = fishCollection.filter((fish) => {
       const searchableText = `${fish.name} ${fish.category} ${fish.tag} ${fish.description}`.toLocaleLowerCase();
       const matchesCategory = activeCategory === "All fish" || fish.category === activeCategory;
