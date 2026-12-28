@@ -33,7 +33,21 @@ function App() {
     return matchesCategory && matchesSearch;
   }), [activeCategory, search]);
 
-  useEffect(() => {\n    if (!selectedFish) return;\n    const previousOverflow = document.body.style.overflow;\n    const handleKeyDown = (event: KeyboardEvent) => {\n      if (event.key === "Escape") setSelectedFish(null);\n    };\n    document.body.style.overflow = "hidden";\n    window.addEventListener("keydown", handleKeyDown);\n    return () => {\n      document.body.style.overflow = previousOverflow;\n      window.removeEventListener("keydown", handleKeyDown);\n    };\n  }, [selectedFish]);\n\n  const closeMenu = () => setMenuOpen(false);
+  useEffect(() => {
+    if (!selectedFish) return;
+    const previousOverflow = document.body.style.overflow;
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setSelectedFish(null);
+    };
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [selectedFish]);
+
+  const closeMenu = () => setMenuOpen(false);
   const navLinks = [
     ["Home", "#home"], ["Our fish", "#fish"], ["Our farm", "#farm"],
     ["About", "#about"], ["Gallery", "#gallery"], ["Fish care", "#care"], ["Contact", "#contact"],
@@ -113,7 +127,8 @@ function App() {
               </div>
               <label className="search-box"><Search size={17} /><input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search fish..." aria-label="Search fish" />{search && <button type="button" onClick={() => setSearch("")} aria-label="Clear search"><X size={15} /></button>}</label>
             </div>
-            <p className="results-count" role="status" aria-live="polite">Showing {filteredFish.length} {filteredFish.length === 1 ? "result" : "results"}{activeCategory !== "All fish" ? ` in ${activeCategory}` : ""}{search.trim() ? ` for “${search.trim()}”` : ""}.</p>\n            <div className="fish-grid" aria-label="Fish catalogue results">
+            <p className="results-count" role="status" aria-live="polite">Showing {filteredFish.length} {filteredFish.length === 1 ? "result" : "results"}{activeCategory !== "All fish" ? ` in ${activeCategory}` : ""}{search.trim() ? ` for “${search.trim()}”` : ""}.</p>
+            <div className="fish-grid" aria-label="Fish catalogue results">
               {filteredFish.map((fish) => <article className="fish-card" key={fish.id}>
                 <button className="fish-image-button" onClick={() => setSelectedFish(fish)} aria-label={`View ${fish.name} details`}>
                   <img src={fish.image} alt={fish.name} loading="lazy" />
