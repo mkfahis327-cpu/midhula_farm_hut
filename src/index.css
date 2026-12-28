@@ -108,3 +108,11 @@
   .fish-card:hover{transform:none;box-shadow:none}
   .fish-card:hover .fish-photo>img,.gallery-tile:hover img{transform:none}
 }
+
+
+/* Phase 2 – Shared layout: accessible floating back-to-top control */
+.back-to-top{position:fixed;right:27px;bottom:84px;z-index:14;width:46px;height:46px;border:1px solid #c8e2d9;border-radius:50%;display:grid;place-items:center;background:#f8faf7;color:#155a54;box-shadow:0 7px 22px rgba(5,50,35,.16);transition:transform .2s,background .2s,color .2s}
+.back-to-top:hover{transform:translateY(-3px);background:#155a54;color:#fff}
+.back-to-top:focus-visible{outline:3px solid #45bda7;outline-offset:3px}
+@media(max-width:760px){.back-to-top{right:15px;bottom:72px;width:43px;height:43px}}
+@media(prefers-reduced-motion:reduce){.back-to-top{transition:none}}
