@@ -9,6 +9,8 @@ A responsive, static React website MVP for Midhula Farm Hut.
 - Category filters with live listing counts
 - Stock-status filtering and alphabetical/category sorting
 - Fish detail modal
+- Product-specific WhatsApp enquiries with product, category, listed price and displayed stock status
+- Enquiry prompts for specimen photos, size, care, delivery or pickup details and optional PIN code
 - WhatsApp enquiry links
 - Instagram and YouTube links
 - Responsive mobile navigation
@@ -53,7 +55,7 @@ To update a listing:
 4. Add only farm-approved image URLs to `image` and `galleryImages`. Set `imageIsIllustrative` to `false` only when the image genuinely shows the listed farm specimen or product.
 5. Run `npm run build` and commit the changes.
 
-The public catalogue includes a stock-status filter. Unavailable listings remain visible so customers can ask about future availability. WhatsApp enquiries are not orders and do not reserve stock. Confirm stock, price, specimen and delivery details directly before accepting an order.
+The public catalogue includes a stock-status filter. Unavailable listings remain visible so customers can ask about future availability. Product-specific WhatsApp messages include the listing's displayed price and stock status as enquiry context, plus prompts to confirm the actual specimen, size, care and delivery or pickup details. Customers can enter their PIN code in the message before sending. WhatsApp enquiries are not orders and do not reserve stock. Confirm stock, price, specimen and delivery details directly before accepting an order.
 
 ## Deploy
 
