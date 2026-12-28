@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import {
-  ArrowDown, ArrowRight, ArrowUpRight, Check, ChevronDown, Fish,
+  ArrowDown, ArrowRight, ArrowUpRight, Fish,
   Instagram, Leaf, MapPin, Menu, MessageCircle, Play, Search,
   ShieldCheck, Sparkles, Waves, X, Youtube,
 } from "lucide-react";
