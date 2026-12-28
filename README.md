@@ -146,6 +146,6 @@ The following remain external launch sign-offs, not unfinished source-code featu
 
 ## Phase 3 – Business content and production launch
 
-Phase 3 adds an automated content validation command (`npm run check:content`) and CI coverage for catalogue integrity, business metadata, enquiry integration, the production build, canonical URL, sitemap and robots output. The validator deliberately prevents illustrative catalogue photos from being marked as verified farm photos without an explicit review.
+Phase 3 adds an automated content validation command (`npm run check:content`) and CI coverage for catalogue integrity, business metadata, enquiry integration, the production build, canonical URL, sitemap and robots output. The validator requires every listing to declare its image status; keep representative images marked as illustrative until the farm approves a genuine specimen photograph.
 
 The detailed handover and deployment runbook is in [docs/PHASE3_LAUNCH_CHECKLIST.md](docs/PHASE3_LAUNCH_CHECKLIST.md). Genuine product photography, final prices and stock, business approval, Malayalam proofreading, hosting account access and the real production domain are external inputs. The website must not be described as launched until the chosen host confirms a successful deployment and the production URL is verified.
