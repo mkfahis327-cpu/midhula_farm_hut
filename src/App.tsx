@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   ArrowDown, ArrowRight, ArrowUpRight, Fish,
   Instagram, Leaf, MapPin, Menu, MessageCircle, Play, Search,
@@ -47,6 +47,9 @@ function App() {
   const [sortOrder, setSortOrder] = useState("featured");
   const [selectedFish, setSelectedFish] = useState<FishType | null>(null);
   const [selectedPhoto, setSelectedPhoto] = useState(0);
+  const modalRef = useRef<HTMLDivElement>(null);
+  const modalOpenerRef = useRef<HTMLElement | null>(null);
+  const menuToggleRef = useRef<HTMLButtonElement>(null);
 
   const filteredFish = useMemo(() => {
     const terms = search.trim().toLocaleLowerCase().split(/\s+/).filter(Boolean);
@@ -71,17 +74,39 @@ function App() {
   useEffect(() => {
     if (!selectedFish) return;
     const previousOverflow = document.body.style.overflow;
+    const modal = modalRef.current;
+    const focusableSelector = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+    modal?.querySelector<HTMLElement>(".modal-close")?.focus();
+
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
+        event.preventDefault();
         setSelectedFish(null);
         return;
       }
+      if (event.key === "Tab" && modal) {
+        const focusable = Array.from(modal.querySelectorAll<HTMLElement>(focusableSelector))
+          .filter((element) => element.getClientRects().length > 0);
+        if (focusable.length === 0) {
+          event.preventDefault();
+          modal.focus();
+          return;
+        }
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (event.shiftKey && (document.activeElement === first || document.activeElement === modal)) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
+      }
       const photoCount = 1 + (selectedFish.galleryImages?.length ?? 0);
-      if (photoCount < 2) return;
-      if (event.key === "ArrowRight") {
+      if (photoCount > 1 && event.key === "ArrowRight") {
         event.preventDefault();
         setSelectedPhoto((current) => (current + 1) % photoCount);
-      } else if (event.key === "ArrowLeft") {
+      } else if (photoCount > 1 && event.key === "ArrowLeft") {
         event.preventDefault();
         setSelectedPhoto((current) => (current - 1 + photoCount) % photoCount);
       }
@@ -91,8 +116,21 @@ function App() {
     return () => {
       document.body.style.overflow = previousOverflow;
       window.removeEventListener("keydown", handleKeyDown);
+      modalOpenerRef.current?.focus();
     };
   }, [selectedFish]);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const handleMenuKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setMenuOpen(false);
+        menuToggleRef.current?.focus();
+      }
+    };
+    window.addEventListener("keydown", handleMenuKeyDown);
+    return () => window.removeEventListener("keydown", handleMenuKeyDown);
+  }, [menuOpen]);
 
   const closeMenu = () => setMenuOpen(false);
   const navLinks = [
@@ -100,7 +138,11 @@ function App() {
     ["About", "#about"], ["Gallery", "#gallery"], ["Fish care", "#care"], ["Contact", "#contact"],
   ];
 
-  const openFishDetails = (fish: FishType) => { setSelectedFish(fish); setSelectedPhoto(0); };
+  const openFishDetails = (fish: FishType) => {
+    modalOpenerRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    setSelectedFish(fish);
+    setSelectedPhoto(0);
+  };
 
   const enquire = (fish: FishType) => {
     const availabilityRequest = fish.availability === "Currently unavailable"
@@ -142,12 +184,12 @@ function App() {
           <a className="nav-mobile-cta" href="#contact" onClick={closeMenu}>Talk to us <ArrowUpRight size={15} /></a>
         </nav>
         <a className="header-cta" href="#contact">Let's talk <ArrowUpRight size={15} /></a>
-        <button className="menu-toggle" type="button" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? "Close navigation" : "Open navigation"} aria-expanded={menuOpen} aria-controls="primary-navigation">
+        <button ref={menuToggleRef} className="menu-toggle" type="button" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? "Close navigation" : "Open navigation"} aria-expanded={menuOpen} aria-controls="primary-navigation">
           {menuOpen ? <X /> : <Menu />}
         </button>
       </header>
 
-      <main>
+      <main id="main-content" tabIndex={-1}>
         <section className="hero" id="home">
           <div className="hero-image" style={{ backgroundImage: `url("${image.hero}")` }} />
           <div className="hero-overlay" />
@@ -190,7 +232,7 @@ function App() {
               <p>Every aquarium has a story. Find the aquatic life that belongs in yours.</p>
             </div>
             <div className="catalogue-toolbar">
-              <div className="filter-list" aria-label="Filter fish by category">
+              <div className="filter-list" role="group" aria-label="Filter fish by category">
                 {fishCategories.map((category) => {
                   const count = category === "All fish" ? fishCollection.length : categoryCounts[category] ?? 0;
                   return <button type="button" key={category} className={activeCategory === category ? "filter-chip active" : "filter-chip"} aria-pressed={activeCategory === category} onClick={() => setActiveCategory(category)}>{category}<span className="filter-count">{count}</span></button>;
@@ -298,7 +340,7 @@ function App() {
       <a className="floating-whatsapp" href={whatsappLink("Hello Midhula Farm Hut!")} target="_blank" rel="noreferrer" aria-label="Chat on WhatsApp"><MessageCircle size={23} /><span>Chat with us</span></a>
 
       {selectedFish && <div className="modal-backdrop" role="presentation" onClick={() => setSelectedFish(null)}>
-        <div className="fish-modal" role="dialog" aria-modal="true" aria-labelledby="fish-modal-title" onClick={(event) => event.stopPropagation()}>
+        <div ref={modalRef} className="fish-modal" role="dialog" aria-modal="true" aria-labelledby="fish-modal-title" tabIndex={-1} onClick={(event) => event.stopPropagation()}>
           <button className="modal-close" type="button" onClick={() => setSelectedFish(null)} aria-label="Close fish details"><X /></button>
           <div className="modal-gallery">
             <FishPhoto fish={selectedFish} src={[selectedFish.image, ...(selectedFish.galleryImages ?? [])][selectedPhoto]} className="fish-modal-photo" />
