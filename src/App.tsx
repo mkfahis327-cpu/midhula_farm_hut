@@ -222,7 +222,7 @@ function App() {
       <header className="header">
         <a className="brand" href="#home" onClick={closeMenu} aria-label={tr("Midhula Farm Hut home", "മിധുല ഫാം ഹട്ട് ഹോം")}>
           <span className="brand-mark"><Fish size={25} strokeWidth={1.7} /></span>
-          <span className="brand-copy"><strong>MIDHULA</strong><small>FARM HUT · AQUATIC LIFE</small></span>
+          <span className="brand-copy"><strong>MIDHULA</strong><small>{tr("FARM HUT · AQUATIC LIFE", "ഫാം ഹട്ട് · ജലജീവികൾ")}</small></span>
         </a>
         <nav id="primary-navigation" className={`nav-links ${menuOpen ? "nav-open" : ""}`} aria-label={tr("Main navigation", "പ്രധാന നാവിഗേഷൻ")}>
           {navLinks.map(([label, href]) => <a key={href} href={href} onClick={closeMenu}>{label}</a>)}
@@ -297,10 +297,10 @@ function App() {
                 </label>
               </div>
             </div>
-            <p className="results-count" role="status" aria-live="polite">{tr(`Showing ${filteredFish.length} of ${fishCollection.length} listings`, `${fishCollection.length} ഇനങ്ങളിൽ ${filteredFish.length} എണ്ണം കാണിക്കുന്നു`)}{activeCategory !== "All fish" ? ` · ${activeCategory}` : ""}{availabilityFilter !== "All status" ? ` · ${availabilityFilter}` : ""}{search.trim() ? ` · matching “${search.trim()}”` : ""}.</p>
+            <p className="results-count" role="status" aria-live="polite">{tr(`Showing ${filteredFish.length} of ${fishCollection.length} listings`, `${fishCollection.length} ഇനങ്ങളിൽ ${filteredFish.length} എണ്ണം കാണിക്കുന്നു`)}{activeCategory !== "All fish" ? ` · ${categoryLabel(activeCategory)}` : ""}{availabilityFilter !== "All status" ? ` · ${availabilityLabel(availabilityFilter)}` : ""}{search.trim() ? ` · matching “${search.trim()}”` : ""}.</p>
             <div className="fish-grid" aria-label="Fish catalogue results">
               {filteredFish.map((fish) => <article className="fish-card" key={fish.id}>
-                <button className="fish-image-button" onClick={() => openFishDetails(fish)} aria-label={`View ${fish.name} details`}>
+                <button className="fish-image-button" onClick={() => openFishDetails(fish)} aria-label={tr(`View ${fish.name} details`, `${fish.name} വിവരങ്ങൾ കാണുക`)}>
                   <FishPhoto fish={fish} language={language} />
                   <span className="fish-tag">{tagLabel(fish.tag)}</span><span className="image-arrow"><ArrowUpRight size={18} /></span>
                 </button>
@@ -318,7 +318,7 @@ function App() {
 
         <section className="farm-section section-pad" id="farm">
           <div className="container farm-grid">
-            <div className="farm-photo-wrap"><img src={image.farm} alt="Ornamental fish swimming in a freshwater aquarium" loading="lazy" decoding="async" /><div className="photo-caption"><Waves size={16} /> {tr("A closer look at aquatic life", "ജലജീവികളെ അടുത്തറിയാം")}</div></div>
+            <div className="farm-photo-wrap"><img src={image.farm} alt={tr("Ornamental fish swimming in a freshwater aquarium", "ശുദ്ധജല അക്വേറിയത്തിൽ നീന്തുന്ന അലങ്കാര മത്സ്യങ്ങൾ")} loading="lazy" decoding="async" /><div className="photo-caption"><Waves size={16} /> {tr("A closer look at aquatic life", "ജലജീവികളെ അടുത്തറിയാം")}</div></div>
             <div className="farm-copy">
               <div className="eyebrow light"><span /> {tr("A LOOK INTO OUR WORLD", "ഞങ്ങളുടെ ലോകത്തിലേക്ക് ഒരു കാഴ്ച")}</div>
               <h2>{tr("Raised with care.", "കരുതലോടെ വളർത്തുന്നു.")}<br /><em>{tr("Shared with joy.", "സന്തോഷത്തോടെ പങ്കിടുന്നു.")}</em></h2>
@@ -377,9 +377,9 @@ function App() {
         <div className="container footer-main">
           <a className="brand footer-brand" href="#home"><span className="brand-mark"><Fish size={25} /></span><span className="brand-copy"><strong>MIDHULA</strong><small>FARM HUT · AQUATIC LIFE</small></span></a>
           <p>{tr("A little world beneath the water.", "ജലത്തിനടിയിലെ മനോഹര ലോകം.")}<br />{tr("Sharing the beauty of aquatic life.", "ജലജീവികളുടെ സൗന്ദര്യം പങ്കിടുന്നു.")}</p>
-          <div className="footer-social"><a href={INSTAGRAM_URL} target="_blank" rel="noreferrer" aria-label="Instagram"><Instagram /></a><a href={YOUTUBE_URL} target="_blank" rel="noreferrer" aria-label="YouTube"><Youtube /></a><a href={whatsappLink("Hello Midhula Farm Hut! I'd like to make a general enquiry. Please let me know how I can help you with the details you need.")} target="_blank" rel="noreferrer" aria-label="WhatsApp"><MessageCircle /></a></div>
+          <div className="footer-social"><a href={INSTAGRAM_URL} target="_blank" rel="noreferrer" aria-label={tr("Instagram", "ഇൻസ്റ്റഗ്രാം")}><Instagram /></a><a href={YOUTUBE_URL} target="_blank" rel="noreferrer" aria-label={tr("YouTube", "യൂട്യൂബ്")}><Youtube /></a><a href={whatsappLink("Hello Midhula Farm Hut! I'd like to make a general enquiry. Please let me know how I can help you with the details you need.")} target="_blank" rel="noreferrer" aria-label={tr("WhatsApp", "വാട്സ്ആപ്പ്")}><MessageCircle /></a></div>
         </div>
-        <div className="container footer-bottom"><span>© {new Date().getFullYear()} Midhula Farm Hut. All rights reserved.</span><span>{tr("Made with care for aquatic life", "ജലജീവികളോടുള്ള കരുതലോടെ നിർമ്മിച്ചത്")} <span className="heart">♥</span></span><a href="#home">{tr("Back to top ↑", "മുകളിലേക്ക് ↑")}</a></div>
+        <div className="container footer-bottom"><span>© {new Date().getFullYear()} Midhula Farm Hut. {tr("All rights reserved.", "എല്ലാ അവകാശങ്ങളും സംരക്ഷിതം.")}</span><span>{tr("Made with care for aquatic life", "ജലജീവികളോടുള്ള കരുതലോടെ നിർമ്മിച്ചത്")} <span className="heart">♥</span></span><a href="#home">{tr("Back to top ↑", "മുകളിലേക്ക് ↑")}</a></div>
       </footer>
 
       {showBackToTop && <button className="back-to-top" type="button" onClick={() => window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" })} aria-label={tr("Back to top", "മുകളിലേക്ക് പോകുക")}><ArrowUp size={19} /></button>}
