@@ -6,15 +6,15 @@ import {
 } from "lucide-react";
 import { fishCategories, fishCollection, type Fish as FishType } from "./data/fish";
 
-const WHATSAPP_NUMBER = "91XXXXXXXXXX"; // Replace with the farm's WhatsApp number, digits only.
+const WHATSAPP_NUMBER = "918129120437";
 const INSTAGRAM_URL = "https://www.instagram.com/midhula_farm_hut/";
-const YOUTUBE_URL = "https://www.youtube.com/";
+const YOUTUBE_URL = "https://www.youtube.com/@Midhula_Farm_Hut";
 
 const image = {
-  hero: "https://images.unsplash.com/photo-1535591273668-578e31182c4f?auto=format&fit=crop&w=2000&q=90",
-  farm: "https://images.unsplash.com/photo-1522069169874-c58ec4b76be5?auto=format&fit=crop&w=1200&q=85",
+  hero: "https://midhulafarmhut.rifad.site/fish-poster.webp",
+  farm: "https://midhulafarmhut.rifad.site/media/img/farm-neon-800.webp",
   plants: "https://images.unsplash.com/photo-1520052205864-92d242b3a76b?auto=format&fit=crop&w=1200&q=85",
-  aquarium: "https://images.unsplash.com/photo-1504907797015-7554cd315667?auto=format&fit=crop&w=1200&q=85",
+  aquarium: "https://midhulafarmhut.rifad.site/media/img/ponds-800.webp",
 };
 
 function whatsappLink(message: string) {
@@ -181,7 +181,7 @@ function App() {
             <h2>Something caught<br />your <em>eye?</em></h2>
             <p>Tell us what you're looking for. We're happy to help you find the right aquatic addition for your aquarium.</p>
             <div className="contact-actions"><a className="button button-primary" href={whatsappLink("Hello Midhula Farm Hut! I'd like to know more about your fish collection and current availability.")} target="_blank" rel="noreferrer"><MessageCircle size={17} /> Chat on WhatsApp <ArrowUpRight size={16} /></a><a className="button button-glass" href={INSTAGRAM_URL} target="_blank" rel="noreferrer"><Instagram size={17} /> Instagram</a></div>
-            <div className="contact-details"><div><MessageCircle size={17} /><span><small>WHATSAPP</small><strong>Direct enquiries</strong></span></div><div><Instagram size={17} /><span><small>INSTAGRAM</small><strong>@midhula_farm_hut</strong></span></div><div><MapPin size={17} /><span><small>LOCATION</small><strong>Contact us for farm location</strong></span></div></div>
+            <div className="contact-details"><div><MessageCircle size={17} /><span><small>WHATSAPP</small><strong>Direct enquiries</strong></span></div><div><Instagram size={17} /><span><small>INSTAGRAM</small><strong>@midhula_farm_hut</strong></span></div><div><MapPin size={17} /><span><small>FARM LOCATION</small><strong><a href="https://www.google.com/maps/place/Midhula%2BFarm%2BHut/@10.3974253,76.3461262,857m/data=!3m2!1e3!4b1!4m6!3m5!1s0x3ba7f91940835a23:0x2cdafc117da5a927!8m2!3d10.3974253!4d76.3461262!16s%2Fg%2F11jdh34gzb" target="_blank" rel="noreferrer">Nooluvally, Thrissur · Get directions</a></strong></span></div><div><MessageCircle size={17} /><span><small>SECOND NUMBER</small><strong><a href="tel:+918606428768">+91 86064 28768</a></strong></span></div><div><MessageCircle size={17} /><span><small>EMAIL</small><strong><a href="mailto:midhulafarmhut@gmail.com">midhulafarmhut@gmail.com</a></strong></span></div></div>
           </div>
         </section>
       </main>
