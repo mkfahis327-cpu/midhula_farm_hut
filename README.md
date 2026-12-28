@@ -120,3 +120,8 @@ The website uses a 60/30/10 visual balance: approximately 60% clean white surfac
 ## Visual theme
 
 The interface uses a restrained aquatic palette: white as the primary surface, deep ocean blue for structure and navigation, and goldfish orange for key calls to action and small highlights. The catalogue and gallery sit on soft blue-grey section backgrounds, while product cards use rounded white surfaces and subtle shadows for clearer separation. The layout adapts to tablet and mobile screens with a two-column fish catalogue on phones.
+
+
+## Light and dark appearance
+
+Visitors can switch between light and dark themes using the theme control in the site header. The selected theme is saved in the browser and restored on later visits. On a first visit without a saved choice, the site follows the device's light/dark preference. Both themes retain the aquatic ocean-blue and goldfish-orange identity, with contrast-adjusted surfaces, text, catalogue cards and product details.
