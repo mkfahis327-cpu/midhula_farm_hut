@@ -121,7 +121,7 @@ function App() {
       "My delivery PIN code (if applicable): [enter PIN code]",
       "",
       "Thank you!",
-    ].join("\\n");
+    ].join("\n");
     window.open(whatsappLink(message), "_blank", "noopener,noreferrer");
   };
 
