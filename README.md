@@ -51,13 +51,15 @@ npm run preview
 
 The document head in `index.html` includes a descriptive page title, search description, crawler directives, Open Graph metadata, a large-image Twitter card and LocalBusiness JSON-LD structured data. Keep business details consistent across the website and public business profiles.
 
-The repository does not assume a production domain. Once a domain is selected and deployed:
-1. Add a canonical URL and the matching `og:url` using the final HTTPS domain.
-2. Generate a sitemap containing absolute URLs for the deployed site, then add its URL to `public/robots.txt`.
-3. Register the domain with Google Search Console and submit the sitemap.
+The repository does not assume a production domain. The build script `scripts/prepare-seo.mjs` reads the `SITE_URL` environment variable and, when it is set to the final HTTPS site origin, injects the canonical URL and matching `og:url`, generates `dist/sitemap.xml`, and appends the sitemap location to `dist/robots.txt`. Without `SITE_URL`, the build intentionally skips domain-specific output rather than publishing a guessed address.
+
+Before the first production deployment:
+1. Set `SITE_URL` in the Vercel or Netlify project environment variables to the final HTTPS origin only (for example, `https://www.your-real-domain.in`, without a path).
+2. Trigger a fresh production build so the canonical URL, sitemap and robots sitemap directive are generated for that domain.
+3. Register the domain with Google Search Console and submit `https://YOUR-REAL-DOMAIN/sitemap.xml`.
 4. Validate the structured data and social preview using the relevant search and social platform testing tools.
 
-Do not publish a guessed canonical URL or sitemap host. The current SEO metadata improves page description and link previews, but does not guarantee search ranking or indexing.
+A sample is provided in `.env.example`; replace the example value and configure the same variable in the hosting provider. Do not publish a guessed canonical URL or sitemap host. The current SEO metadata improves page description and link previews, but does not guarantee search ranking or indexing.
 
 ## Updating the fish catalogue
 
