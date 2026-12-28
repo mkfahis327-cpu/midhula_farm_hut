@@ -5,7 +5,9 @@ A responsive, static React website MVP for Midhula Farm Hut.
 ## Features
 
 - Home, fish catalogue, farm, about, gallery, fish care and contact sections
-- Search and category filtering using local TypeScript data
+- Multi-term catalogue search across product names, categories, tags and descriptions
+- Category filters with live listing counts
+- Stock-status filtering and alphabetical/category sorting
 - Fish detail modal
 - WhatsApp enquiry links
 - Instagram and YouTube links
