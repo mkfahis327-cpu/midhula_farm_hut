@@ -125,3 +125,8 @@ The interface uses a restrained aquatic palette: white as the primary surface, d
 ## Light and dark appearance
 
 Visitors can switch between light and dark themes using the theme control in the site header. The selected theme is saved in the browser and restored on later visits. On a first visit without a saved choice, the site follows the device's light/dark preference. Both themes retain the aquatic ocean-blue and goldfish-orange identity, with contrast-adjusted surfaces, text, catalogue cards and product details.
+
+
+## Language support
+
+The site includes an English/Malayalam language switch in the header. The selected language is stored independently from the light/dark appearance preference and restored on return visits. The document language attribute is updated for assistive technology and browser language handling. Product names, variety names, prices and farm-supplied catalogue descriptions remain in their original listing language to preserve product identity; translated interface copy can be expanded as the farm approves wording.
