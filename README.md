@@ -14,7 +14,7 @@ A responsive, static React website MVP for Midhula Farm Hut.
 - WhatsApp enquiry links
 - Instagram and YouTube links
 - Responsive mobile navigation
-- SEO metadata
+- Search-engine metadata, social sharing previews and LocalBusiness structured data
 - No backend, database, authentication, cart or checkout
 
 ## Requirements
@@ -43,6 +43,19 @@ npm run preview
 3. Replace the sample image URLs with approved Midhula Farm Hut photographs.
 4. The YouTube channel, farm address, map directions and email are prefilled from the business website. Confirm these details before production.
 5. Confirm all business contact details and shipping information.
+6. Confirm the social preview image URL in `index.html` is publicly accessible and represents the business accurately.
+
+## SEO and social sharing
+
+The document head in `index.html` includes a descriptive page title, search description, crawler directives, Open Graph metadata, a large-image Twitter card and LocalBusiness JSON-LD structured data. Keep business details consistent across the website and public business profiles.
+
+The repository does not assume a production domain. Once a domain is selected and deployed:
+1. Add a canonical URL and the matching `og:url` using the final HTTPS domain.
+2. Generate a sitemap containing absolute URLs for the deployed site, then add its URL to `public/robots.txt`.
+3. Register the domain with Google Search Console and submit the sitemap.
+4. Validate the structured data and social preview using the relevant search and social platform testing tools.
+
+Do not publish a guessed canonical URL or sitemap host. The current SEO metadata improves page description and link previews, but does not guarantee search ranking or indexing.
 
 ## Updating the fish catalogue
 
