@@ -56,7 +56,19 @@ function App() {
     if (!selectedFish) return;
     const previousOverflow = document.body.style.overflow;
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setSelectedFish(null);
+      if (event.key === "Escape") {
+        setSelectedFish(null);
+        return;
+      }
+      const photoCount = 1 + (selectedFish.galleryImages?.length ?? 0);
+      if (photoCount < 2) return;
+      if (event.key === "ArrowRight") {
+        event.preventDefault();
+        setSelectedPhoto((current) => (current + 1) % photoCount);
+      } else if (event.key === "ArrowLeft") {
+        event.preventDefault();
+        setSelectedPhoto((current) => (current - 1 + photoCount) % photoCount);
+      }
     };
     document.body.style.overflow = "hidden";
     window.addEventListener("keydown", handleKeyDown);
@@ -240,9 +252,12 @@ function App() {
           <button className="modal-close" type="button" onClick={() => setSelectedFish(null)} aria-label="Close fish details"><X /></button>
           <div className="modal-gallery">
             <FishPhoto fish={selectedFish} src={[selectedFish.image, ...(selectedFish.galleryImages ?? [])][selectedPhoto]} className="fish-modal-photo" />
-            {([selectedFish.image, ...(selectedFish.galleryImages ?? [])].length > 1) && <div className="photo-thumbnails" aria-label="Product photos">
-              {[selectedFish.image, ...(selectedFish.galleryImages ?? [])].map((photo, index) => <button key={photo + index} type="button" className={selectedPhoto === index ? "photo-thumbnail active" : "photo-thumbnail"} onClick={() => setSelectedPhoto(index)} aria-label={`Show product photo ${index + 1}`} aria-pressed={selectedPhoto === index}><img src={photo} alt="" loading="lazy" /></button>)}
-            </div>}
+            {([selectedFish.image, ...(selectedFish.galleryImages ?? [])].length > 1) && <>
+              <div className="photo-thumbnails" aria-label="Product photos">
+                {[selectedFish.image, ...(selectedFish.galleryImages ?? [])].map((photo, index) => <button key={photo + index} type="button" className={selectedPhoto === index ? "photo-thumbnail active" : "photo-thumbnail"} onClick={() => setSelectedPhoto(index)} aria-label={`Show product photo ${index + 1}`} aria-pressed={selectedPhoto === index}><img src={photo} alt="" loading="lazy" /></button>)}
+              </div>
+              <span className="photo-count" aria-live="polite">{selectedPhoto + 1} / {[selectedFish.image, ...(selectedFish.galleryImages ?? [])].length} photos · Use ← → to browse</span>
+            </>}
           </div>
           <div className="modal-content">
             <div className="eyebrow"><span /> {selectedFish.category}</div>
