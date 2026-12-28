@@ -257,3 +257,72 @@ html,body{background:#fff;color:var(--ink)}
 .skip-link{border-color:#356f98}
 :where(a,button,input,select,textarea,[tabindex]):focus-visible{outline-color:#356f98}
 @media(max-width:760px){.fish-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Phase 2 – Light/dark theme system */
+:root{color-scheme:light}
+.header-actions{display:flex;align-items:center;gap:12px}
+.theme-toggle{min-height:42px;display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:0 12px;border:1px solid #d5e0e8;border-radius:999px;background:#fff;color:#315f82;font-size:10px;font-weight:700;letter-spacing:.03em;transition:background .2s,border-color .2s,color .2s}
+.theme-toggle:hover{background:#edf3f7;border-color:#a9bfd0}
+.theme-toggle:focus-visible{outline:3px solid #356f98;outline-offset:3px}
+@media(max-width:760px){.header-actions{gap:7px}.theme-toggle{width:42px;padding:0}.theme-toggle span{display:none}.header-cta{display:none}}
+html[data-theme="dark"]{color-scheme:dark;--ink:#e5edf4;--muted:#a5b7c5;--deep:#071d2b;--deep2:#102f43;--aqua:#82b8d8;--mint:#1a3548;--paper:#102638;--line:#294255;--sky:#10283a;--sky-strong:#1c3a50;--sky-blue:#7eb5d6;--goldfish:#f19a5b;--goldfish-dark:#d9783b;background:#0c1f2e;color:#e5edf4}
+html[data-theme="dark"] body{background:#0c1f2e;color:#e5edf4}
+html[data-theme="dark"] .announcement{background:#071724;color:#c6d6e2}
+html[data-theme="dark"] .announcement-right{color:#9fb6c7}
+html[data-theme="dark"] .header{background:rgba(13,31,46,.97);border-color:#294255;box-shadow:0 5px 22px rgba(0,0,0,.2)}
+html[data-theme="dark"] .brand-copy strong{color:#edf4f8}
+html[data-theme="dark"] .brand-copy small{color:#9db3c3}
+html[data-theme="dark"] .brand-mark{border-color:#45677e;color:#91c3df}
+html[data-theme="dark"] .nav-links>a{color:#c0cfda}
+html[data-theme="dark"] .nav-links>a:hover{color:#f3a16b}
+html[data-theme="dark"] .theme-toggle{background:#173247;border-color:#36546a;color:#e2edf5}
+html[data-theme="dark"] .theme-toggle:hover{background:#24465d}
+html[data-theme="dark"] .intro-section,html[data-theme="dark"] .about-section,html[data-theme="dark"] .care-section{background:#102638;color:#e5edf4}
+html[data-theme="dark"] .intro-copy p,html[data-theme="dark"] .about-copy p,html[data-theme="dark"] .care-lead,html[data-theme="dark"] .section-heading>p{color:#afc0cd}
+html[data-theme="dark"] .intro-grid h2,html[data-theme="dark"] .section-heading h2,html[data-theme="dark"] .about-heading h2,html[data-theme="dark"] .care-grid h2{color:#edf4f8}
+html[data-theme="dark"] .intro-grid h2 em,html[data-theme="dark"] .about-heading h2 em,html[data-theme="dark"] .care-grid h2 em,html[data-theme="dark"] .farm-copy h2 em{color:#8dbbd8}
+html[data-theme="dark"] .eyebrow{color:#9bb7c8}
+html[data-theme="dark"] .intro-stats,html[data-theme="dark"] .values-row,html[data-theme="dark"] .care-list{border-color:#294255}
+html[data-theme="dark"] .stat-icon{border-color:#3b5b70;color:#8dbbd8}
+html[data-theme="dark"] .text-link{color:#91c3df}
+html[data-theme="dark"] .fish-section,html[data-theme="dark"] .gallery-section{background:linear-gradient(180deg,#10283a 0%,#0e2232 100%)}
+html[data-theme="dark"] .filter-chip{background:#173247;border-color:#35536a;color:#d2e0e9}
+html[data-theme="dark"] .filter-chip.active,html[data-theme="dark"] .filter-chip:hover{background:#315f82;border-color:#5684a2;color:#fff}
+html[data-theme="dark"] .filter-count{background:rgba(255,255,255,.1)}
+html[data-theme="dark"] .search-box,html[data-theme="dark"] .catalogue-controls select,html[data-theme="dark"] .availability-filter select,html[data-theme="dark"] .sort-filter select{background:#142d40;border-color:#36546a;color:#dbe7ef}
+html[data-theme="dark"] .search-box input{color:#edf4f8}
+html[data-theme="dark"] .fish-card{background:#142d40;border-color:#29465b;box-shadow:0 8px 24px rgba(0,0,0,.16)}
+html[data-theme="dark"] .fish-card:hover{border-color:#52738a;box-shadow:0 18px 35px rgba(0,0,0,.28)}
+html[data-theme="dark"] .fish-image-button{background:#1a3a50}
+html[data-theme="dark"] .fish-card h3,html[data-theme="dark"] .empty-state h3{color:#e4edf4}
+html[data-theme="dark"] .fish-card p,html[data-theme="dark"] .catalogue-note,html[data-theme="dark"] .results-count{color:#a8bbc9}
+html[data-theme="dark"] .fish-card-bottom{border-color:#2b465a}
+html[data-theme="dark"] .fish-card-bottom button,html[data-theme="dark"] .availability{color:#91c3df}
+html[data-theme="dark"] .farm-section{background:#142e42;color:#e6eef4}
+html[data-theme="dark"] .farm-copy>p,html[data-theme="dark"] .farm-note{color:#b1c2ce}
+html[data-theme="dark"] .farm-note{border-color:#35536a}
+html[data-theme="dark"] .farm-note svg,html[data-theme="dark"] .care-list>div>span,html[data-theme="dark"] .care-list svg{color:#91c3df}
+html[data-theme="dark"] .care-list strong{color:#e2edf4}
+html[data-theme="dark"] .care-list p{color:#a9bbc8}
+html[data-theme="dark"] .gallery-tile{background:#1a3a50}
+html[data-theme="dark"] .gallery-dark{background:#173b55;color:#f1f6fa}
+html[data-theme="dark"] .gallery-dark small{color:#c0d1dc}
+html[data-theme="dark"] .contact-section{background:#0b2639;color:#f1f6fa}
+html[data-theme="dark"] .site-footer,html[data-theme="dark"] .footer{background:#071a28;color:#e4edf4}
+html[data-theme="dark"] .footer .brand-copy strong{color:#f1f6fa}
+html[data-theme="dark"] .footer .brand-copy small,html[data-theme="dark"] .footer-main>p{color:#a9bdca}
+html[data-theme="dark"] .footer-bottom{border-color:#294255;color:#a9bdca}
+html[data-theme="dark"] .footer-social a{background:#173247;border-color:#35536a;color:#e4edf4}
+html[data-theme="dark"] .modal,html[data-theme="dark"] .fish-modal{background:#122b3e;color:#e5edf4}
+html[data-theme="dark"] .modal-backdrop{background:rgba(2,10,17,.82)}
+html[data-theme="dark"] .modal-close{background:#1d3b50;color:#dceaf3}
+html[data-theme="dark"] .modal-gallery,html[data-theme="dark"] .photo-thumbnails,html[data-theme="dark"] .photo-count{background:#102638;color:#b8cbd8}
+html[data-theme="dark"] .photo-thumbnail{background:#1d3b50}
+html[data-theme="dark"] .detail-facts>div{background:#19364b;border-color:#2c4b60}
+html[data-theme="dark"] .detail-facts span,html[data-theme="dark"] .detail-price-label,html[data-theme="dark"] .detail-note{color:#a6bac8}
+html[data-theme="dark"] .detail-facts strong,html[data-theme="dark"] .modal-price strong{color:#e5edf4}
+html[data-theme="dark"] .fish-photo-fallback{background:linear-gradient(145deg,#1a3a50,#102638);color:#a7c8dc}
+html[data-theme="dark"] .button-light{background:#17364d;color:#e4edf4;border-color:#45677e}
+html[data-theme="dark"] .skip-link{background:#102638;color:#f1f6fa;border-color:#91c3df}
+html[data-theme="dark"] :where(a,button,input,select,textarea,[tabindex]):focus-visible{outline-color:#f2a06a}
+@media(prefers-reduced-motion:reduce){.theme-toggle{transition:none}}
