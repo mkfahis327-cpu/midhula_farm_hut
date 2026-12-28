@@ -326,3 +326,11 @@ html[data-theme="dark"] .button-light{background:#17364d;color:#e4edf4;border-co
 html[data-theme="dark"] .skip-link{background:#102638;color:#f1f6fa;border-color:#91c3df}
 html[data-theme="dark"] :where(a,button,input,select,textarea,[tabindex]):focus-visible{outline-color:#f2a06a}
 @media(prefers-reduced-motion:reduce){.theme-toggle{transition:none}}
+
+/* Phase 2 – English/Malayalam language switch */
+.language-toggle{min-height:42px;min-width:68px;padding:0 11px;border:1px solid #d5e0e8;border-radius:999px;background:#fff;color:#315f82;font-size:11px;font-weight:700;white-space:nowrap;transition:background .2s,border-color .2s}
+.language-toggle:hover{background:#edf3f7;border-color:#a9bfd0}
+.language-toggle:focus-visible{outline:3px solid #356f98;outline-offset:3px}
+html[data-theme="dark"] .language-toggle{background:#173247;border-color:#36546a;color:#e2edf5}
+html[data-theme="dark"] .language-toggle:hover{background:#24465d}
+@media(max-width:760px){.header-actions{gap:6px}.language-toggle{min-width:62px;min-height:40px;padding:0 8px;font-size:10px}}
