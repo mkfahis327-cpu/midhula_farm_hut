@@ -239,3 +239,21 @@ html,body{background:#fff;color:var(--ink)}
 .modal-close{background:#eaf6fd;color:#17658d}
 .modal-enquire{background:var(--goldfish);color:#fff}
 .modal-enquire:hover{background:var(--goldfish-dark)}
+
+/* Phase 2 – Ocean-blue component consistency */
+.detail-facts>div{background:#eef3f7;border:1px solid #e0e8ee;border-radius:8px}
+.detail-facts span,.detail-price-label{color:#718698}
+.detail-facts strong,.modal-price strong{color:#244f6b}
+.modal-gallery{background:#e8eff5}
+.photo-thumbnails{background:#edf3f7}
+.photo-thumbnail{background:#dce7ef;border-radius:6px}
+.photo-thumbnail.active{border-color:#356f98}
+.photo-thumbnail:focus-visible{outline-color:#356f98}
+.photo-count{background:#edf3f7;color:#647d90}
+.modal-backdrop{background:rgba(13,39,58,.76)}
+.modal-close:hover{background:#dce8f0}
+.modal-enquire{background:var(--goldfish);color:#fff;border-radius:7px}
+.modal-enquire:hover{background:var(--goldfish-dark)}
+.skip-link{border-color:#356f98}
+:where(a,button,input,select,textarea,[tabindex]):focus-visible{outline-color:#356f98}
+@media(max-width:760px){.fish-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
