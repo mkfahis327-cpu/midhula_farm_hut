@@ -103,10 +103,26 @@ function App() {
   const openFishDetails = (fish: FishType) => { setSelectedFish(fish); setSelectedPhoto(0); };
 
   const enquire = (fish: FishType) => {
-    const request = fish.availability === "Currently unavailable"
-      ? `I understand ${fish.name} is currently unavailable. Please let me know when it may be available again.`
-      : `I'm interested in ${fish.name}. Please share current availability, pricing and delivery details.`;
-    window.open(whatsappLink(`Hello Midhula Farm Hut! ${request}`), "_blank", "noopener,noreferrer");
+    const availabilityRequest = fish.availability === "Currently unavailable"
+      ? "I understand this listing is currently unavailable. Could you let me know if or when it may be available again?"
+      : fish.availability === "Limited"
+        ? "I saw that availability is limited. Could you confirm whether any are still available?"
+        : "Could you confirm the current availability and whether this listing is for a single fish, pair or group?";
+    const message = [
+      "Hello Midhula Farm Hut! I'd like to enquire about a fish listing.",
+      "",
+      `Product: ${fish.name}`,
+      `Category: ${fish.category}`,
+      `Listed price: ${fish.price}`,
+      `Displayed stock status: ${fish.availability}`,
+      "",
+      availabilityRequest,
+      "Could you also share an actual photo/video of the available specimen, its size, care requirements and delivery or pickup options?",
+      "My delivery PIN code (if applicable): [enter PIN code]",
+      "",
+      "Thank you!",
+    ].join("\\n");
+    window.open(whatsappLink(message), "_blank", "noopener,noreferrer");
   };
 
   return (
@@ -264,7 +280,7 @@ function App() {
             <div className="eyebrow light"><span /> LET'S CONNECT</div>
             <h2>Something caught<br />your <em>eye?</em></h2>
             <p>Tell us what you're looking for. We're happy to help you find the right aquatic addition for your aquarium.</p>
-            <div className="contact-actions"><a className="button button-primary" href={whatsappLink("Hello Midhula Farm Hut! I'd like to know more about your fish collection and current availability.")} target="_blank" rel="noreferrer"><MessageCircle size={17} /> Chat on WhatsApp <ArrowUpRight size={16} /></a><a className="button button-glass" href={INSTAGRAM_URL} target="_blank" rel="noreferrer"><Instagram size={17} /> Instagram</a></div>
+            <div className="contact-actions"><a className="button button-primary" href={whatsappLink("Hello Midhula Farm Hut! I'd like to enquire about your current fish collection. Please share the latest available varieties, actual specimen photos, prices and delivery or pickup options. My delivery PIN code (if applicable): [enter PIN code].")} target="_blank" rel="noreferrer"><MessageCircle size={17} /> Chat on WhatsApp <ArrowUpRight size={16} /></a><a className="button button-glass" href={INSTAGRAM_URL} target="_blank" rel="noreferrer"><Instagram size={17} /> Instagram</a></div>
             <div className="contact-details"><div><MessageCircle size={17} /><span><small>WHATSAPP</small><strong><a href="tel:+918129120437">+91 81291 20437</a></strong></span></div><div><Instagram size={17} /><span><small>INSTAGRAM</small><strong>@midhula_farm_hut</strong></span></div><div><MapPin size={17} /><span><small>FARM LOCATION</small><strong><a href="https://www.google.com/maps/place/Midhula%2BFarm%2BHut/@10.3974253,76.3461262,857m/data=!3m2!1e3!4b1!4m6!3m5!1s0x3ba7f91940835a23:0x2cdafc117da5a927!8m2!3d10.3974253!4d76.3461262!16s%2Fg%2F11jdh34gzb" target="_blank" rel="noreferrer">Nooluvally, Thrissur · Get directions</a></strong></span></div><div><MessageCircle size={17} /><span><small>SECOND NUMBER</small><strong><a href="tel:+918606428768">+91 86064 28768</a></strong></span></div><div><MessageCircle size={17} /><span><small>EMAIL</small><strong><a href="mailto:midhulafarmhut@gmail.com">midhulafarmhut@gmail.com</a></strong></span></div></div>
           </div>
         </section>
@@ -274,7 +290,7 @@ function App() {
         <div className="container footer-main">
           <a className="brand footer-brand" href="#home"><span className="brand-mark"><Fish size={25} /></span><span className="brand-copy"><strong>MIDHULA</strong><small>FARM HUT · AQUATIC LIFE</small></span></a>
           <p>A little world beneath the water.<br />Sharing the beauty of aquatic life.</p>
-          <div className="footer-social"><a href={INSTAGRAM_URL} target="_blank" rel="noreferrer" aria-label="Instagram"><Instagram /></a><a href={YOUTUBE_URL} target="_blank" rel="noreferrer" aria-label="YouTube"><Youtube /></a><a href={whatsappLink("Hello Midhula Farm Hut!")} target="_blank" rel="noreferrer" aria-label="WhatsApp"><MessageCircle /></a></div>
+          <div className="footer-social"><a href={INSTAGRAM_URL} target="_blank" rel="noreferrer" aria-label="Instagram"><Instagram /></a><a href={YOUTUBE_URL} target="_blank" rel="noreferrer" aria-label="YouTube"><Youtube /></a><a href={whatsappLink("Hello Midhula Farm Hut! I'd like to make a general enquiry. Please let me know how I can help you with the details you need.")} target="_blank" rel="noreferrer" aria-label="WhatsApp"><MessageCircle /></a></div>
         </div>
         <div className="container footer-bottom"><span>© {new Date().getFullYear()} Midhula Farm Hut. All rights reserved.</span><span>Made with care for aquatic life <span className="heart">♥</span></span><a href="#home">Back to top ↑</a></div>
       </footer>
