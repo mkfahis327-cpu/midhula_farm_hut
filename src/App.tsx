@@ -1,0 +1,211 @@
+import { useMemo, useState } from "react";
+import {
+  ArrowDown, ArrowRight, ArrowUpRight, Check, ChevronDown, Fish,
+  Instagram, Leaf, MapPin, Menu, MessageCircle, Play, Search,
+  ShieldCheck, Sparkles, Waves, X, Youtube,
+} from "lucide-react";
+import { fishCategories, fishCollection, type Fish as FishType } from "./data/fish";
+
+const WHATSAPP_NUMBER = "91XXXXXXXXXX"; // Replace with the farm's WhatsApp number, digits only.
+const INSTAGRAM_URL = "https://www.instagram.com/midhula_farm_hut/";
+const YOUTUBE_URL = "https://www.youtube.com/";
+
+const image = {
+  hero: "https://images.unsplash.com/photo-1535591273668-578e31182c4f?auto=format&fit=crop&w=2000&q=90",
+  farm: "https://images.unsplash.com/photo-1522069169874-c58ec4b76be5?auto=format&fit=crop&w=1200&q=85",
+  plants: "https://images.unsplash.com/photo-1520052205864-92d242b3a76b?auto=format&fit=crop&w=1200&q=85",
+  aquarium: "https://images.unsplash.com/photo-1504907797015-7554cd315667?auto=format&fit=crop&w=1200&q=85",
+};
+
+function whatsappLink(message: string) {
+  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+}
+
+function App() {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [activeCategory, setActiveCategory] = useState("All fish");
+  const [search, setSearch] = useState("");
+  const [selectedFish, setSelectedFish] = useState<FishType | null>(null);
+
+  const filteredFish = useMemo(() => fishCollection.filter((fish) => {
+    const matchesCategory = activeCategory === "All fish" || fish.category === activeCategory;
+    const matchesSearch = `${fish.name} ${fish.category} ${fish.description}`.toLowerCase().includes(search.toLowerCase());
+    return matchesCategory && matchesSearch;
+  }), [activeCategory, search]);
+
+  const closeMenu = () => setMenuOpen(false);
+  const navLinks = [
+    ["Home", "#home"], ["Our fish", "#fish"], ["Our farm", "#farm"],
+    ["About", "#about"], ["Gallery", "#gallery"], ["Fish care", "#care"], ["Contact", "#contact"],
+  ];
+
+  const enquire = (fish: FishType) => {
+    window.open(whatsappLink(`Hello Midhula Farm Hut! I'm interested in ${fish.name}. Please share current availability, pricing and delivery details.`), "_blank", "noopener,noreferrer");
+  };
+
+  return (
+    <div className="site-shell">
+      <div className="announcement">
+        <span className="announcement-dot" /> A little world beneath the water
+        <span className="announcement-right">Fresh enquiries welcome <ArrowUpRight size={13} /></span>
+      </div>
+
+      <header className="header">
+        <a className="brand" href="#home" onClick={closeMenu} aria-label="Midhula Farm Hut home">
+          <span className="brand-mark"><Fish size={25} strokeWidth={1.7} /></span>
+          <span className="brand-copy"><strong>MIDHULA</strong><small>FARM HUT · AQUATIC LIFE</small></span>
+        </a>
+        <nav className={`nav-links ${menuOpen ? "nav-open" : ""}`}>
+          {navLinks.map(([label, href]) => <a key={href} href={href} onClick={closeMenu}>{label}</a>)}
+          <a className="nav-mobile-cta" href="#contact" onClick={closeMenu}>Talk to us <ArrowUpRight size={15} /></a>
+        </nav>
+        <a className="header-cta" href="#contact">Let's talk <ArrowUpRight size={15} /></a>
+        <button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle navigation">
+          {menuOpen ? <X /> : <Menu />}
+        </button>
+      </header>
+
+      <main>
+        <section className="hero" id="home">
+          <div className="hero-image" style={{ backgroundImage: `url("${image.hero}")` }} />
+          <div className="hero-overlay" />
+          <div className="hero-content container">
+            <div className="eyebrow light"><span /> WELCOME TO MIDHULA FARM HUT</div>
+            <h1>A little world<br />beneath the <em>water.</em></h1>
+            <p>Discover the colour, calm and wonder of aquatic life. Explore ornamental fish and find the perfect addition to your aquarium.</p>
+            <div className="hero-actions">
+              <a className="button button-primary" href="#fish">Explore our fish <ArrowRight size={17} /></a>
+              <a className="button button-glass" href="#about"><span className="play-icon"><Play size={12} fill="currentColor" /></span> Discover our farm</a>
+            </div>
+            <div className="hero-footnote"><Waves size={16} /> A passion for aquatic life, grown with care.</div>
+          </div>
+          <a className="hero-scroll" href="#intro"><span>SCROLL TO EXPLORE</span><ArrowDown size={15} /></a>
+          <div className="hero-index">01 <span /> 07</div>
+        </section>
+
+        <section className="intro-section section-pad" id="intro">
+          <div className="container intro-grid">
+            <div>
+              <div className="eyebrow"><span /> THE WORLD OF AQUATIC LIFE</div>
+              <h2>More than fish.<br /><em>A little happiness.</em></h2>
+            </div>
+            <div className="intro-copy">
+              <p>At Midhula Farm Hut, we celebrate the beauty and diversity of ornamental aquatic life. Whether you're starting your first aquarium or adding to a collection, we're here to help you discover something special.</p>
+              <a className="text-link" href="#about">Get to know us <ArrowUpRight size={16} /></a>
+            </div>
+          </div>
+          <div className="container intro-stats">
+            <div><span className="stat-icon"><Fish size={20} /></span><strong>Colourful</strong><small>Ornamental varieties</small></div>
+            <div><span className="stat-icon"><Leaf size={20} /></span><strong>Care-led</strong><small>Aquatic passion</small></div>
+            <div><span className="stat-icon"><MessageCircle size={20} /></span><strong>Personal</strong><small>Direct enquiries</small></div>
+          </div>
+        </section>
+
+        <section className="fish-section section-pad" id="fish">
+          <div className="container">
+            <div className="section-heading">
+              <div><div className="eyebrow"><span /> FIND YOUR FAVOURITE</div><h2>Explore our <em>fish.</em></h2></div>
+              <p>Every aquarium has a story. Find the aquatic life that belongs in yours.</p>
+            </div>
+            <div className="catalogue-toolbar">
+              <div className="filter-list">
+                {fishCategories.map((category) => <button key={category} className={activeCategory === category ? "filter-chip active" : "filter-chip"} onClick={() => setActiveCategory(category)}>{category}</button>)}
+              </div>
+              <label className="search-box"><Search size={17} /><input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search fish..." aria-label="Search fish" />{search && <button onClick={() => setSearch("")} aria-label="Clear search"><X size={15} /></button>}</label>
+            </div>
+            <div className="fish-grid">
+              {filteredFish.map((fish) => <article className="fish-card" key={fish.id}>
+                <button className="fish-image-button" onClick={() => setSelectedFish(fish)} aria-label={`View ${fish.name} details`}>
+                  <img src={fish.image} alt={fish.name} loading="lazy" />
+                  <span className="fish-tag">{fish.tag}</span><span className="image-arrow"><ArrowUpRight size={18} /></span>
+                </button>
+                <div className="fish-card-body">
+                  <div className="fish-meta"><span>{fish.category}</span><span className={fish.availability === "Limited" ? "availability limited" : "availability"}>{fish.availability}</span></div>
+                  <h3>{fish.name}</h3><p>{fish.description}</p>
+                  <div className="fish-card-bottom"><strong>{fish.price}</strong><button onClick={() => enquire(fish)}>Enquire <ArrowUpRight size={15} /></button></div>
+                </div>
+              </article>)}
+            </div>
+            {filteredFish.length === 0 && <div className="empty-state"><Fish size={30} /><h3>No fish found</h3><p>Try another name or category.</p><button className="text-link" onClick={() => { setSearch(""); setActiveCategory("All fish"); }}>Clear filters <ArrowRight size={15} /></button></div>}
+            <p className="catalogue-note">Availability and pricing may change. Please contact us to confirm current stock before placing an order.</p>
+          </div>
+        </section>
+
+        <section className="farm-section section-pad" id="farm">
+          <div className="container farm-grid">
+            <div className="farm-photo-wrap"><img src={image.farm} alt="Ornamental fish swimming in a freshwater aquarium" loading="lazy" /><div className="photo-caption"><Waves size={16} /> A closer look at aquatic life</div></div>
+            <div className="farm-copy">
+              <div className="eyebrow light"><span /> A LOOK INTO OUR WORLD</div>
+              <h2>Raised with care.<br /><em>Shared with joy.</em></h2>
+              <p>Our love for ornamental fish goes beyond their colour and beauty. We believe every fish deserves thoughtful care and every aquarist deserves helpful guidance.</p>
+              <a className="button button-light" href="#gallery">Explore the farm <ArrowRight size={17} /></a>
+              <div className="farm-note"><ShieldCheck size={18} /><span>Ask us about fish care, compatibility and current availability.</span></div>
+            </div>
+          </div>
+        </section>
+
+        <section className="about-section section-pad" id="about">
+          <div className="container about-grid">
+            <div className="about-heading"><div className="eyebrow"><span /> OUR STORY</div><h2>Rooted in a love<br />for <em>aquatic life.</em></h2></div>
+            <div className="about-copy"><p className="large-copy">A beautiful aquarium can make an ordinary day feel a little more peaceful.</p><p>Midhula Farm Hut is built around a simple passion: sharing the beauty of ornamental fish and helping people enjoy aquatic life. We want every interaction to feel personal, friendly and informed.</p><p>Have a question about a fish or your aquarium? Reach out. We'd love to hear from you.</p><a className="text-link" href="#contact">Say hello <ArrowUpRight size={16} /></a></div>
+          </div>
+          <div className="container values-row"><div><Sparkles size={20} /><strong>Beauty in every detail</strong><span>Discover fascinating colours and forms.</span></div><div><Leaf size={20} /><strong>Care comes first</strong><span>Thoughtful guidance for aquarium keepers.</span></div><div><MessageCircle size={20} /><strong>Here to help</strong><span>Talk directly with our team.</span></div></div>
+        </section>
+
+        <section className="gallery-section section-pad" id="gallery">
+          <div className="container">
+            <div className="section-heading"><div><div className="eyebrow"><span /> A GLIMPSE OF OUR WORLD</div><h2>Life in <em>colour.</em></h2></div><a className="text-link" href={INSTAGRAM_URL} target="_blank" rel="noreferrer">Follow on Instagram <Instagram size={16} /></a></div>
+            <div className="gallery-grid">
+              <a className="gallery-tile gallery-large" href={INSTAGRAM_URL} target="_blank" rel="noreferrer"><img src={image.aquarium} alt="Aquatic life in an aquarium" loading="lazy" /><span><Instagram size={17} /> View on Instagram</span></a>
+              <a className="gallery-tile" href={INSTAGRAM_URL} target="_blank" rel="noreferrer"><img src={image.plants} alt="Aquatic plants" loading="lazy" /><span><Instagram size={17} /> Explore more</span></a>
+              <a className="gallery-tile gallery-dark" href={YOUTUBE_URL} target="_blank" rel="noreferrer"><span className="youtube-mark"><Play size={22} fill="currentColor" /></span><strong>Watch our<br />aquatic world.</strong><small>VISIT OUR VIDEO CHANNEL <ArrowUpRight size={13} /></small></a>
+            </div>
+          </div>
+        </section>
+
+        <section className="care-section section-pad" id="care">
+          <div className="container care-grid">
+            <div><div className="eyebrow"><span /> A GOOD HOME FOR EVERY FISH</div><h2>Care makes<br />the <em>difference.</em></h2><p className="care-lead">A healthy aquarium begins with the right environment. Keep these essentials in mind as you care for your aquatic companions.</p><a className="text-link" href={whatsappLink("Hello Midhula Farm Hut! I would like some advice about setting up and caring for my aquarium.")} target="_blank" rel="noreferrer">Ask us for guidance <ArrowUpRight size={16} /></a></div>
+            <div className="care-list">
+              <div><span>01</span><div><strong>Prepare the aquarium</strong><p>Cycle and prepare your tank before introducing fish.</p></div><Waves size={20} /></div>
+              <div><span>02</span><div><strong>Check water quality</strong><p>Monitor temperature, pH and water conditions suitable for your species.</p></div><ShieldCheck size={20} /></div>
+              <div><span>03</span><div><strong>Feed thoughtfully</strong><p>Choose suitable food and avoid overfeeding.</p></div><Leaf size={20} /></div>
+              <div><span>04</span><div><strong>Keep a steady routine</strong><p>Maintain your tank and observe fish behaviour regularly.</p></div><Sparkles size={20} /></div>
+            </div>
+          </div>
+        </section>
+
+        <section className="contact-section section-pad" id="contact">
+          <div className="container contact-inner">
+            <div className="eyebrow light"><span /> LET'S CONNECT</div>
+            <h2>Something caught<br />your <em>eye?</em></h2>
+            <p>Tell us what you're looking for. We're happy to help you find the right aquatic addition for your aquarium.</p>
+            <div className="contact-actions"><a className="button button-primary" href={whatsappLink("Hello Midhula Farm Hut! I'd like to know more about your fish collection and current availability.")} target="_blank" rel="noreferrer"><MessageCircle size={17} /> Chat on WhatsApp <ArrowUpRight size={16} /></a><a className="button button-glass" href={INSTAGRAM_URL} target="_blank" rel="noreferrer"><Instagram size={17} /> Instagram</a></div>
+            <div className="contact-details"><div><MessageCircle size={17} /><span><small>WHATSAPP</small><strong>Direct enquiries</strong></span></div><div><Instagram size={17} /><span><small>INSTAGRAM</small><strong>@midhula_farm_hut</strong></span></div><div><MapPin size={17} /><span><small>LOCATION</small><strong>Contact us for farm location</strong></span></div></div>
+          </div>
+        </section>
+      </main>
+
+      <footer className="footer">
+        <div className="container footer-main">
+          <a className="brand footer-brand" href="#home"><span className="brand-mark"><Fish size={25} /></span><span className="brand-copy"><strong>MIDHULA</strong><small>FARM HUT · AQUATIC LIFE</small></span></a>
+          <p>A little world beneath the water.<br />Sharing the beauty of aquatic life.</p>
+          <div className="footer-social"><a href={INSTAGRAM_URL} target="_blank" rel="noreferrer" aria-label="Instagram"><Instagram /></a><a href={YOUTUBE_URL} target="_blank" rel="noreferrer" aria-label="YouTube"><Youtube /></a><a href={whatsappLink("Hello Midhula Farm Hut!")} target="_blank" rel="noreferrer" aria-label="WhatsApp"><MessageCircle /></a></div>
+        </div>
+        <div className="container footer-bottom"><span>© {new Date().getFullYear()} Midhula Farm Hut. All rights reserved.</span><span>Made with care for aquatic life <span className="heart">♥</span></span><a href="#home">Back to top ↑</a></div>
+      </footer>
+
+      <a className="floating-whatsapp" href={whatsappLink("Hello Midhula Farm Hut!")} target="_blank" rel="noreferrer" aria-label="Chat on WhatsApp"><MessageCircle size={23} /><span>Chat with us</span></a>
+
+      {selectedFish && <div className="modal-backdrop" role="presentation" onClick={() => setSelectedFish(null)}>
+        <div className="fish-modal" role="dialog" aria-modal="true" aria-label={selectedFish.name} onClick={(event) => event.stopPropagation()}>
+          <button className="modal-close" onClick={() => setSelectedFish(null)} aria-label="Close details"><X /></button>
+          <img src={selectedFish.image} alt={selectedFish.name} />
+          <div className="modal-content"><div className="eyebrow"><span /> {selectedFish.category}</div><h2>{selectedFish.name}</h2><p>{selectedFish.description}</p><div className="modal-price">{selectedFish.price}<span>{selectedFish.availability}</span></div><button className="button button-primary modal-enquire" onClick={() => enquire(selectedFish)}><MessageCircle size={17} /> Enquire on WhatsApp <ArrowUpRight size={16} /></button></div>
+        </div>
+      </div>}
+    </div>
+  );
+}
+
+export default App;
