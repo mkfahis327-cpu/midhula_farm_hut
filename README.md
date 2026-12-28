@@ -127,6 +127,7 @@ The interface uses a restrained aquatic palette: white as the primary surface, d
 Visitors can switch between light and dark themes using the theme control in the site header. The selected theme is saved in the browser and restored on later visits. On a first visit without a saved choice, the site follows the device's light/dark preference. Both themes retain the aquatic ocean-blue and goldfish-orange identity, with contrast-adjusted surfaces, text, catalogue cards and product details.
 
 
-## Language support
 
-The site includes an English/Malayalam language switch in the header. The selected language is stored independently from the light/dark appearance preference and restored on return visits. The document language attribute is updated for assistive technology and browser language handling. Product names, variety names, prices and farm-supplied catalogue descriptions remain in their original listing language to preserve product identity; translated interface copy can be expanded as the farm approves wording.
+## English and Malayalam coverage
+
+The header language switch changes the visible site interface between English and Malayalam. Translations cover navigation, homepage content, catalogue categories and filters, stock labels, search and sorting controls, product cards and detail dialogs, photo notices, farm/about sections, gallery links, fish-care guidance, contact labels, footer and WhatsApp product enquiry field labels. Product and variety names, prices, contact details and social handles remain unchanged so customers can identify listings accurately. The chosen language is saved separately from the light/dark theme preference. Review Malayalam wording with the business before launch, especially fish-care terminology and any farm-specific claims.
