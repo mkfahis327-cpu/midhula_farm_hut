@@ -80,7 +80,7 @@ function App() {
   const filteredFish = useMemo(() => {
     const terms = search.trim().toLocaleLowerCase().split(/\s+/).filter(Boolean);
     const results = fishCollection.filter((fish) => {
-      const searchableText = `${fish.name} ${fish.category} ${fish.tag} ${fish.description}`.toLocaleLowerCase();
+      const searchableText = `${fish.name} ${fish.category} ${categoryLabel(fish.category)} ${fish.tag} ${tagLabel(fish.tag)} ${fish.description} ${descriptionLabel(fish)}`.toLocaleLowerCase();
       const matchesCategory = activeCategory === "All fish" || fish.category === activeCategory;
       const matchesAvailability = availabilityFilter === "All status" || fish.availability === availabilityFilter;
       const matchesSearch = terms.every((term) => searchableText.includes(term));
@@ -90,7 +90,7 @@ function App() {
     if (sortOrder === "name-desc") return [...results].sort((a, b) => b.name.localeCompare(a.name));
     if (sortOrder === "category") return [...results].sort((a, b) => a.category.localeCompare(b.category) || a.name.localeCompare(b.name));
     return results;
-  }, [activeCategory, availabilityFilter, search, sortOrder]);
+  }, [activeCategory, availabilityFilter, search, sortOrder, language]);
 
   const categoryCounts = useMemo(() => fishCollection.reduce<Record<string, number>>((counts, fish) => {
     counts[fish.category] = (counts[fish.category] ?? 0) + 1;
