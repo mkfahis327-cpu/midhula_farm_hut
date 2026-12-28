@@ -41,6 +41,11 @@ function FishPhoto({ fish, className = "", src }: { fish: FishType; className?: 
 
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [language, setLanguage] = useState<"en" | "ml">(() => {
+    try { return window.localStorage.getItem("midhula-language") === "ml" ? "ml" : "en"; }
+    catch { return "en"; }
+  });
+  const tr = (en: string, ml: string) => language === "ml" ? ml : en;
   const [theme, setTheme] = useState<"light" | "dark">(() => {
     try {
       const saved = window.localStorage.getItem("midhula-theme");
@@ -129,6 +134,11 @@ function App() {
   }, [selectedFish]);
 
   useEffect(() => {
+    document.documentElement.lang = language;
+    try { window.localStorage.setItem("midhula-language", language); } catch { /* Keep the current selection for this visit. */ }
+  }, [language]);
+
+  useEffect(() => {
     document.documentElement.dataset.theme = theme;
     document.documentElement.style.colorScheme = theme;
     try { window.localStorage.setItem("midhula-theme", theme); } catch { /* Theme still works for this visit. */ }
@@ -155,8 +165,8 @@ function App() {
 
   const closeMenu = () => setMenuOpen(false);
   const navLinks = [
-    ["Home", "#home"], ["Our fish", "#fish"], ["Our farm", "#farm"],
-    ["About", "#about"], ["Gallery", "#gallery"], ["Fish care", "#care"], ["Contact", "#contact"],
+    [tr("Home", "ഹോം"), "#home"], [tr("Our fish", "മത്സ്യങ്ങൾ"), "#fish"], [tr("Our farm", "ഫാം"), "#farm"],
+    [tr("About", "ഞങ്ങളെക്കുറിച്ച്"), "#about"], [tr("Gallery", "ചിത്രങ്ങൾ"), "#gallery"], [tr("Fish care", "പരിചരണം"), "#care"], [tr("Contact", "ബന്ധപ്പെടുക"), "#contact"],
   ];
 
   const openFishDetails = (fish: FishType) => {
@@ -190,7 +200,7 @@ function App() {
 
   return (
     <div className="site-shell">
-      <a className="skip-link" href="#main-content">Skip to main content</a>
+      <a className="skip-link" href="#main-content">{tr("Skip to main content", "പ്രധാന ഉള്ളടക്കത്തിലേക്ക് പോകുക")}</a>
       <div className="announcement">
         <span className="announcement-dot" /> A little world beneath the water
         <span className="announcement-right">Fresh enquiries welcome <ArrowUpRight size={13} /></span>
@@ -203,9 +213,9 @@ function App() {
         </a>
         <nav id="primary-navigation" className={`nav-links ${menuOpen ? "nav-open" : ""}`} aria-label="Main navigation">
           {navLinks.map(([label, href]) => <a key={href} href={href} onClick={closeMenu}>{label}</a>)}
-          <a className="nav-mobile-cta" href="#contact" onClick={closeMenu}>Talk to us <ArrowUpRight size={15} /></a>
+          <a className="nav-mobile-cta" href="#contact" onClick={closeMenu}>{tr("Talk to us", "ഞങ്ങളോട് സംസാരിക്കൂ")} <ArrowUpRight size={15} /></a>
         </nav>
-        <div className="header-actions"><button className="theme-toggle" type="button" onClick={() => setTheme((current) => current === "light" ? "dark" : "light")} aria-label={`Switch to ${theme === "light" ? "dark" : "light"} theme`} aria-pressed={theme === "dark"} title={`Switch to ${theme === "light" ? "dark" : "light"} theme`}>{theme === "light" ? <Moon size={17} /> : <Sun size={17} />}<span>{theme === "light" ? "Dark" : "Light"}</span></button><a className="header-cta" href="#contact">Let&apos;s talk <ArrowUpRight size={15} /></a></div>
+        <div className="header-actions"><button className="language-toggle" type="button" onClick={() => setLanguage((current) => current === "en" ? "ml" : "en")} aria-label={tr("Switch to Malayalam", "Switch to English")} title={tr("Switch language", "ഭാഷ മാറ്റുക")}>{language === "en" ? "മലയാളം" : "English"}</button><button className="theme-toggle" type="button" onClick={() => setTheme((current) => current === "light" ? "dark" : "light")} aria-label={`Switch to ${theme === "light" ? "dark" : "light"} theme`} aria-pressed={theme === "dark"} title={`Switch to ${theme === "light" ? "dark" : "light"} theme`}>{theme === "light" ? <Moon size={17} /> : <Sun size={17} />}<span>{theme === "light" ? "Dark" : "Light"}</span></button><a className="header-cta" href="#contact">Let&apos;s talk <ArrowUpRight size={15} /></a></div>
         <button ref={menuToggleRef} className="menu-toggle" type="button" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? "Close navigation" : "Open navigation"} aria-expanded={menuOpen} aria-controls="primary-navigation">
           {menuOpen ? <X /> : <Menu />}
         </button>
@@ -216,12 +226,12 @@ function App() {
           <div className="hero-image" style={{ backgroundImage: `url("${image.hero}")` }} />
           <div className="hero-overlay" />
           <div className="hero-content container">
-            <div className="eyebrow light"><span /> WELCOME TO MIDHULA FARM HUT</div>
-            <h1>A little world<br />beneath the <em>water.</em></h1>
-            <p>Discover the colour, calm and wonder of aquatic life. Explore ornamental fish and find the perfect addition to your aquarium.</p>
+            <div className="eyebrow light"><span /> {tr("WELCOME TO MIDHULA FARM HUT", "മിധുല ഫാം ഹട്ടിലേക്ക് സ്വാഗതം")}</div>
+            <h1>{tr("A little world", "ഒരു കൊച്ചു ലോകം")}<br />{tr("beneath the", "ജലത്തിനടിയിലെ")} <em>{tr("water.", "ജലലോകം.")}</em></h1>
+            <p>{tr("Discover the colour, calm and wonder of aquatic life. Explore ornamental fish and find the perfect addition to your aquarium.", "ജലജീവികളുടെ നിറങ്ങളും ശാന്തതയും അത്ഭുതങ്ങളും അടുത്തറിയൂ. അലങ്കാര മത്സ്യങ്ങളെ കണ്ടെത്തി നിങ്ങളുടെ അക്വേറിയത്തിന് അനുയോജ്യമായവ തിരഞ്ഞെടുക്കൂ.")}</p>
             <div className="hero-actions">
-              <a className="button button-primary" href="#fish">Explore our fish <ArrowRight size={17} /></a>
-              <a className="button button-glass" href="#about"><span className="play-icon"><Play size={12} fill="currentColor" /></span> Discover our farm</a>
+              <a className="button button-primary" href="#fish">{tr("Explore our fish", "മത്സ്യങ്ങളെ കാണാം")} <ArrowRight size={17} /></a>
+              <a className="button button-glass" href="#about"><span className="play-icon"><Play size={12} fill="currentColor" /></span> {tr("Discover our farm", "ഞങ്ങളുടെ ഫാം കാണാം")}</a>
             </div>
             <div className="hero-footnote"><Waves size={16} /> A passion for aquatic life, grown with care.</div>
           </div>
@@ -232,8 +242,8 @@ function App() {
         <section className="intro-section section-pad" id="intro">
           <div className="container intro-grid">
             <div>
-              <div className="eyebrow"><span /> THE WORLD OF AQUATIC LIFE</div>
-              <h2>More than fish.<br /><em>A little happiness.</em></h2>
+              <div className="eyebrow"><span /> {tr("THE WORLD OF AQUATIC LIFE", "ജലജീവികളുടെ ലോകം")}</div>
+              <h2>{tr("More than fish.", "മത്സ്യങ്ങളേക്കാൾ ഏറെ.")}<br /><em>{tr("A little happiness.", "കുറച്ച് സന്തോഷം.")}</em></h2>
             </div>
             <div className="intro-copy">
               <p>At Midhula Farm Hut, we celebrate the beauty and diversity of ornamental aquatic life. Whether you're starting your first aquarium or adding to a collection, we're here to help you discover something special.</p>
@@ -250,7 +260,7 @@ function App() {
         <section className="fish-section section-pad" id="fish">
           <div className="container">
             <div className="section-heading">
-              <div><div className="eyebrow"><span /> FIND YOUR FAVOURITE</div><h2>Explore our <em>fish.</em></h2></div>
+              <div><div className="eyebrow"><span /> {tr("FIND YOUR FAVOURITE", "നിങ്ങളുടെ ഇഷ്ടം കണ്ടെത്തൂ")}</div><h2>{tr("Explore our", "ഞങ്ങളുടെ")} <em>{tr("fish.", "മത്സ്യങ്ങൾ.")}</em></h2></div>
               <p>Every aquarium has a story. Find the aquatic life that belongs in yours.</p>
             </div>
             <div className="catalogue-toolbar">
@@ -261,13 +271,13 @@ function App() {
                 })}
               </div>
               <div className="catalogue-controls">
-                <label className="availability-filter">Stock status
+                <label className="availability-filter">{tr("Stock status", "ലഭ്യത")}
                   <select value={availabilityFilter} onChange={(event) => setAvailabilityFilter(event.target.value)} aria-label="Filter by stock status">
                     <option>All status</option><option>Enquire</option><option>Limited</option><option>Currently unavailable</option>
                   </select>
                 </label>
-                <label className="search-box"><Search size={17} /><input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search name, type or details..." aria-label="Search fish by name, category, tag or description" />{search && <button type="button" onClick={() => setSearch("")} aria-label="Clear search"><X size={15} /></button>}</label>
-                <label className="sort-filter">Sort
+                <label className="search-box"><Search size={17} /><input value={search} onChange={(event) => setSearch(event.target.value)} placeholder={tr("Search name, type or details...", "പേര്, ഇനം അല്ലെങ്കിൽ വിവരങ്ങൾ തിരയുക...")} aria-label="Search fish by name, category, tag or description" />{search && <button type="button" onClick={() => setSearch("")} aria-label="Clear search"><X size={15} /></button>}</label>
+                <label className="sort-filter">{tr("Sort", "ക്രമീകരിക്കുക")}
                   <select value={sortOrder} onChange={(event) => setSortOrder(event.target.value)} aria-label="Sort catalogue results">
                     <option value="featured">Featured</option><option value="name-asc">Name: A to Z</option><option value="name-desc">Name: Z to A</option><option value="category">Category</option>
                   </select>
@@ -297,7 +307,7 @@ function App() {
           <div className="container farm-grid">
             <div className="farm-photo-wrap"><img src={image.farm} alt="Ornamental fish swimming in a freshwater aquarium" loading="lazy" decoding="async" /><div className="photo-caption"><Waves size={16} /> A closer look at aquatic life</div></div>
             <div className="farm-copy">
-              <div className="eyebrow light"><span /> A LOOK INTO OUR WORLD</div>
+              <div className="eyebrow light"><span /> {tr("A LOOK INTO OUR WORLD", "ഞങ്ങളുടെ ലോകത്തിലേക്ക് ഒരു കാഴ്ച")}</div>
               <h2>Raised with care.<br /><em>Shared with joy.</em></h2>
               <p>Our love for ornamental fish goes beyond their colour and beauty. We believe every fish deserves thoughtful care and every aquarist deserves helpful guidance.</p>
               <a className="button button-light" href="#gallery">Explore the farm <ArrowRight size={17} /></a>
@@ -329,7 +339,7 @@ function App() {
 
         <section className="care-section section-pad" id="care">
           <div className="container care-grid">
-            <div><div className="eyebrow"><span /> A GOOD HOME FOR EVERY FISH</div><h2>Care makes<br />the <em>difference.</em></h2><p className="care-lead">A healthy aquarium begins with the right environment. Keep these essentials in mind as you care for your aquatic companions.</p><a className="text-link" href={whatsappLink("Hello Midhula Farm Hut! I would like some advice about setting up and caring for my aquarium.")} target="_blank" rel="noreferrer">Ask us for guidance <ArrowUpRight size={16} /></a></div>
+            <div><div className="eyebrow"><span /> {tr("A GOOD HOME FOR EVERY FISH", "ഓരോ മത്സ്യത്തിനും നല്ലൊരു വീട്")}</div><h2>Care makes<br />the <em>difference.</em></h2><p className="care-lead">A healthy aquarium begins with the right environment. Keep these essentials in mind as you care for your aquatic companions.</p><a className="text-link" href={whatsappLink("Hello Midhula Farm Hut! I would like some advice about setting up and caring for my aquarium.")} target="_blank" rel="noreferrer">Ask us for guidance <ArrowUpRight size={16} /></a></div>
             <div className="care-list">
               <div><span>01</span><div><strong>Prepare the aquarium</strong><p>Cycle and prepare your tank before introducing fish.</p></div><Waves size={20} /></div>
               <div><span>02</span><div><strong>Check water quality</strong><p>Monitor temperature, pH and water conditions suitable for your species.</p></div><ShieldCheck size={20} /></div>
@@ -341,10 +351,10 @@ function App() {
 
         <section className="contact-section section-pad" id="contact">
           <div className="container contact-inner">
-            <div className="eyebrow light"><span /> LET'S CONNECT</div>
+            <div className="eyebrow light"><span /> {tr("LET'S CONNECT", "നമുക്ക് ബന്ധപ്പെടാം")}</div>
             <h2>Something caught<br />your <em>eye?</em></h2>
             <p>Tell us what you're looking for. We're happy to help you find the right aquatic addition for your aquarium.</p>
-            <div className="contact-actions"><a className="button button-primary" href={whatsappLink("Hello Midhula Farm Hut! I'd like to enquire about your current fish collection. Please share the latest available varieties, actual specimen photos, prices and delivery or pickup options. My delivery PIN code (if applicable): [enter PIN code].")} target="_blank" rel="noreferrer"><MessageCircle size={17} /> Chat on WhatsApp <ArrowUpRight size={16} /></a><a className="button button-glass" href={INSTAGRAM_URL} target="_blank" rel="noreferrer"><Instagram size={17} /> Instagram</a></div>
+            <div className="contact-actions"><a className="button button-primary" href={whatsappLink("Hello Midhula Farm Hut! I'd like to enquire about your current fish collection. Please share the latest available varieties, actual specimen photos, prices and delivery or pickup options. My delivery PIN code (if applicable): [enter PIN code].")} target="_blank" rel="noreferrer"><MessageCircle size={17} /> {tr("Chat on WhatsApp", "വാട്സ്ആപ്പിൽ സംസാരിക്കൂ")} <ArrowUpRight size={16} /></a><a className="button button-glass" href={INSTAGRAM_URL} target="_blank" rel="noreferrer"><Instagram size={17} /> Instagram</a></div>
             <div className="contact-details"><div><MessageCircle size={17} /><span><small>WHATSAPP</small><strong><a href="tel:+918129120437">+91 81291 20437</a></strong></span></div><div><Instagram size={17} /><span><small>INSTAGRAM</small><strong>@midhula_farm_hut</strong></span></div><div><MapPin size={17} /><span><small>FARM LOCATION</small><strong><a href="https://www.google.com/maps/place/Midhula%2BFarm%2BHut/@10.3974253,76.3461262,857m/data=!3m2!1e3!4b1!4m6!3m5!1s0x3ba7f91940835a23:0x2cdafc117da5a927!8m2!3d10.3974253!4d76.3461262!16s%2Fg%2F11jdh34gzb" target="_blank" rel="noreferrer">Nooluvally, Thrissur · Get directions</a></strong></span></div><div><MessageCircle size={17} /><span><small>SECOND NUMBER</small><strong><a href="tel:+918606428768">+91 86064 28768</a></strong></span></div><div><MessageCircle size={17} /><span><small>EMAIL</small><strong><a href="mailto:midhulafarmhut@gmail.com">midhulafarmhut@gmail.com</a></strong></span></div></div>
           </div>
         </section>
@@ -360,7 +370,7 @@ function App() {
       </footer>
 
       {showBackToTop && <button className="back-to-top" type="button" onClick={() => window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" })} aria-label="Back to top"><ArrowUp size={19} /></button>}
-      <a className="floating-whatsapp" href={whatsappLink("Hello Midhula Farm Hut!")} target="_blank" rel="noreferrer" aria-label="Chat on WhatsApp"><MessageCircle size={23} /><span>Chat with us</span></a>
+      <a className="floating-whatsapp" href={whatsappLink("Hello Midhula Farm Hut!")} target="_blank" rel="noreferrer" aria-label="Chat on WhatsApp"><MessageCircle size={23} /><span>{tr("Chat with us", "ഞങ്ങളോട് സംസാരിക്കൂ")}</span></a>
 
       {selectedFish && <div className="modal-backdrop" role="presentation" onClick={() => setSelectedFish(null)}>
         <div ref={modalRef} className="fish-modal" role="dialog" aria-modal="true" aria-labelledby="fish-modal-title" tabIndex={-1} onClick={(event) => event.stopPropagation()}>
