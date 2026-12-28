@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   ArrowDown, ArrowRight, ArrowUpRight, Fish,
   Instagram, Leaf, MapPin, Menu, MessageCircle, Play, Search,
@@ -29,11 +29,11 @@ function App() {
 
   const filteredFish = useMemo(() => fishCollection.filter((fish) => {
     const matchesCategory = activeCategory === "All fish" || fish.category === activeCategory;
-    const matchesSearch = `${fish.name} ${fish.category} ${fish.description}`.toLowerCase().includes(search.toLowerCase());
+    const matchesSearch = `${fish.name} ${fish.category} ${fish.description}`.toLowerCase().includes(search.trim().toLowerCase());
     return matchesCategory && matchesSearch;
   }), [activeCategory, search]);
 
-  const closeMenu = () => setMenuOpen(false);
+  useEffect(() => {\n    if (!selectedFish) return;\n    const previousOverflow = document.body.style.overflow;\n    const handleKeyDown = (event: KeyboardEvent) => {\n      if (event.key === "Escape") setSelectedFish(null);\n    };\n    document.body.style.overflow = "hidden";\n    window.addEventListener("keydown", handleKeyDown);\n    return () => {\n      document.body.style.overflow = previousOverflow;\n      window.removeEventListener("keydown", handleKeyDown);\n    };\n  }, [selectedFish]);\n\n  const closeMenu = () => setMenuOpen(false);
   const navLinks = [
     ["Home", "#home"], ["Our fish", "#fish"], ["Our farm", "#farm"],
     ["About", "#about"], ["Gallery", "#gallery"], ["Fish care", "#care"], ["Contact", "#contact"],
@@ -55,12 +55,12 @@ function App() {
           <span className="brand-mark"><Fish size={25} strokeWidth={1.7} /></span>
           <span className="brand-copy"><strong>MIDHULA</strong><small>FARM HUT · AQUATIC LIFE</small></span>
         </a>
-        <nav className={`nav-links ${menuOpen ? "nav-open" : ""}`}>
+        <nav id="primary-navigation" className={`nav-links ${menuOpen ? "nav-open" : ""}`} aria-label="Main navigation">
           {navLinks.map(([label, href]) => <a key={href} href={href} onClick={closeMenu}>{label}</a>)}
           <a className="nav-mobile-cta" href="#contact" onClick={closeMenu}>Talk to us <ArrowUpRight size={15} /></a>
         </nav>
         <a className="header-cta" href="#contact">Let's talk <ArrowUpRight size={15} /></a>
-        <button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle navigation">
+        <button className="menu-toggle" type="button" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? "Close navigation" : "Open navigation"} aria-expanded={menuOpen} aria-controls="primary-navigation">
           {menuOpen ? <X /> : <Menu />}
         </button>
       </header>
@@ -109,11 +109,11 @@ function App() {
             </div>
             <div className="catalogue-toolbar">
               <div className="filter-list">
-                {fishCategories.map((category) => <button key={category} className={activeCategory === category ? "filter-chip active" : "filter-chip"} onClick={() => setActiveCategory(category)}>{category}</button>)}
+                {fishCategories.map((category) => <button type="button" key={category} className={activeCategory === category ? "filter-chip active" : "filter-chip"} aria-pressed={activeCategory === category} onClick={() => setActiveCategory(category)}>{category}</button>)}
               </div>
-              <label className="search-box"><Search size={17} /><input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search fish..." aria-label="Search fish" />{search && <button onClick={() => setSearch("")} aria-label="Clear search"><X size={15} /></button>}</label>
+              <label className="search-box"><Search size={17} /><input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search fish..." aria-label="Search fish" />{search && <button type="button" onClick={() => setSearch("")} aria-label="Clear search"><X size={15} /></button>}</label>
             </div>
-            <div className="fish-grid">
+            <p className="results-count" role="status" aria-live="polite">Showing {filteredFish.length} {filteredFish.length === 1 ? "result" : "results"}{activeCategory !== "All fish" ? ` in ${activeCategory}` : ""}{search.trim() ? ` for “${search.trim()}”` : ""}.</p>\n            <div className="fish-grid" aria-label="Fish catalogue results">
               {filteredFish.map((fish) => <article className="fish-card" key={fish.id}>
                 <button className="fish-image-button" onClick={() => setSelectedFish(fish)} aria-label={`View ${fish.name} details`}>
                   <img src={fish.image} alt={fish.name} loading="lazy" />
@@ -198,10 +198,10 @@ function App() {
       <a className="floating-whatsapp" href={whatsappLink("Hello Midhula Farm Hut!")} target="_blank" rel="noreferrer" aria-label="Chat on WhatsApp"><MessageCircle size={23} /><span>Chat with us</span></a>
 
       {selectedFish && <div className="modal-backdrop" role="presentation" onClick={() => setSelectedFish(null)}>
-        <div className="fish-modal" role="dialog" aria-modal="true" aria-label={selectedFish.name} onClick={(event) => event.stopPropagation()}>
-          <button className="modal-close" onClick={() => setSelectedFish(null)} aria-label="Close details"><X /></button>
+        <div className="fish-modal" role="dialog" aria-modal="true" aria-labelledby="fish-modal-title" onClick={(event) => event.stopPropagation()}>
+          <button className="modal-close" type="button" onClick={() => setSelectedFish(null)} aria-label="Close fish details"><X /></button>
           <img src={selectedFish.image} alt={selectedFish.name} />
-          <div className="modal-content"><div className="eyebrow"><span /> {selectedFish.category}</div><h2>{selectedFish.name}</h2><p>{selectedFish.description}</p><div className="modal-price">{selectedFish.price}<span>{selectedFish.availability}</span></div><button className="button button-primary modal-enquire" onClick={() => enquire(selectedFish)}><MessageCircle size={17} /> Enquire on WhatsApp <ArrowUpRight size={16} /></button></div>
+          <div className="modal-content"><div className="eyebrow"><span /> {selectedFish.category}</div><h2 id="fish-modal-title">{selectedFish.name}</h2><p>{selectedFish.description}</p><div className="modal-price">{selectedFish.price}<span>{selectedFish.availability}</span></div><button className="button button-primary modal-enquire" onClick={() => enquire(selectedFish)}><MessageCircle size={17} /> Enquire on WhatsApp <ArrowUpRight size={16} /></button></div>
         </div>
       </div>}
     </div>
