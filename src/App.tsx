@@ -246,7 +246,7 @@ function App() {
               <h2>{tr("More than fish.", "മത്സ്യങ്ങളേക്കാൾ ഏറെ.")}<br /><em>{tr("A little happiness.", "കുറച്ച് സന്തോഷം.")}</em></h2>
             </div>
             <div className="intro-copy">
-              <p>At Midhula Farm Hut, we celebrate the beauty and diversity of ornamental aquatic life. Whether you're starting your first aquarium or adding to a collection, we're here to help you discover something special.</p>
+              <p>{tr("At Midhula Farm Hut, we celebrate the beauty and diversity of ornamental aquatic life. Whether you're starting your first aquarium or adding to a collection, we're here to help you discover something special.", "മിധുല ഫാം ഹട്ടിൽ അലങ്കാര ജലജീവികളുടെ സൗന്ദര്യവും വൈവിധ്യവും ഞങ്ങൾ ആഘോഷിക്കുന്നു. ആദ്യ അക്വേറിയം ഒരുക്കുകയാണെങ്കിലും ശേഖരത്തിലേക്ക് പുതിയത് ചേർക്കുകയാണെങ്കിലും, നിങ്ങൾക്ക് അനുയോജ്യമായത് കണ്ടെത്താൻ ഞങ്ങൾ സഹായിക്കും.")}</p>
               <a className="text-link" href="#about">Get to know us <ArrowUpRight size={16} /></a>
             </div>
           </div>
@@ -261,7 +261,7 @@ function App() {
           <div className="container">
             <div className="section-heading">
               <div><div className="eyebrow"><span /> {tr("FIND YOUR FAVOURITE", "നിങ്ങളുടെ ഇഷ്ടം കണ്ടെത്തൂ")}</div><h2>{tr("Explore our", "ഞങ്ങളുടെ")} <em>{tr("fish.", "മത്സ്യങ്ങൾ.")}</em></h2></div>
-              <p>Every aquarium has a story. Find the aquatic life that belongs in yours.</p>
+              <p>{tr("Every aquarium has a story. Find the aquatic life that belongs in yours.", "ഓരോ അക്വേറിയത്തിനും ഒരു കഥയുണ്ട്. നിങ്ങളുടെ അക്വേറിയത്തിന് അനുയോജ്യമായ ജലജീവികളെ കണ്ടെത്തൂ.")}</p>
             </div>
             <div className="catalogue-toolbar">
               <div className="filter-list" role="group" aria-label="Filter fish by category">
@@ -309,7 +309,7 @@ function App() {
             <div className="farm-copy">
               <div className="eyebrow light"><span /> {tr("A LOOK INTO OUR WORLD", "ഞങ്ങളുടെ ലോകത്തിലേക്ക് ഒരു കാഴ്ച")}</div>
               <h2>Raised with care.<br /><em>Shared with joy.</em></h2>
-              <p>Our love for ornamental fish goes beyond their colour and beauty. We believe every fish deserves thoughtful care and every aquarist deserves helpful guidance.</p>
+              <p>{tr("Our love for ornamental fish goes beyond their colour and beauty. We believe every fish deserves thoughtful care and every aquarist deserves helpful guidance.", "അലങ്കാര മത്സ്യങ്ങളോടുള്ള ഞങ്ങളുടെ സ്നേഹം അവയുടെ നിറത്തിലും സൗന്ദര്യത്തിലും ഒതുങ്ങുന്നില്ല. ഓരോ മത്സ്യത്തിനും കരുതലും ഓരോ അക്വേറിയം പ്രേമിക്കും ശരിയായ മാർഗ്ഗനിർദ്ദേശവും ലഭിക്കണം എന്ന് ഞങ്ങൾ വിശ്വസിക്കുന്നു.")}</p>
               <a className="button button-light" href="#gallery">Explore the farm <ArrowRight size={17} /></a>
               <div className="farm-note"><ShieldCheck size={18} /><span>Ask us about fish care, compatibility and current availability.</span></div>
             </div>
@@ -318,7 +318,7 @@ function App() {
 
         <section className="about-section section-pad" id="about">
           <div className="container about-grid">
-            <div className="about-heading"><div className="eyebrow"><span /> OUR STORY</div><h2>Rooted in a love<br />for <em>aquatic life.</em></h2></div>
+            <div className="about-heading"><div className="eyebrow"><span /> OUR STORY</div><h2>{tr("Rooted in a love", "സ്നേഹത്തിൽ വേരൂന്നി")}<br />{tr("for", " ")}<em>{tr("aquatic life.", "ജലജീവികൾ.")}</em></h2></div>
             <div className="about-copy"><p className="large-copy">A beautiful aquarium can make an ordinary day feel a little more peaceful.</p><p>Midhula Farm Hut is built around a simple passion: sharing the beauty of ornamental fish and helping people enjoy aquatic life. We want every interaction to feel personal, friendly and informed.</p><p>Have a question about a fish or your aquarium? Reach out. We'd love to hear from you.</p><a className="text-link" href="#contact">Say hello <ArrowUpRight size={16} /></a></div>
           </div>
           <div className="container values-row"><div><Sparkles size={20} /><strong>Beauty in every detail</strong><span>Discover fascinating colours and forms.</span></div><div><Leaf size={20} /><strong>Care comes first</strong><span>Thoughtful guidance for aquarium keepers.</span></div><div><MessageCircle size={20} /><strong>Here to help</strong><span>Talk directly with our team.</span></div></div>
@@ -326,7 +326,7 @@ function App() {
 
         <section className="gallery-section section-pad" id="gallery">
           <div className="container">
-            <div className="section-heading"><div><div className="eyebrow"><span /> A GLIMPSE OF OUR WORLD</div><h2>Life in <em>colour.</em></h2></div><a className="text-link" href={INSTAGRAM_URL} target="_blank" rel="noreferrer">Follow on Instagram <Instagram size={16} /></a></div>
+            <div className="section-heading"><div><div className="eyebrow"><span /> A GLIMPSE OF OUR WORLD</div><h2>{tr("Life in", "നിറങ്ങളുടെ")} <em>{tr("colour.", "ലോകം.")}</em></h2></div><a className="text-link" href={INSTAGRAM_URL} target="_blank" rel="noreferrer">Follow on Instagram <Instagram size={16} /></a></div>
             <div className="gallery-grid">
               <a className="gallery-tile gallery-large" href={INSTAGRAM_URL} target="_blank" rel="noreferrer"><img src={image.aquarium} alt="Ponds and aquatic life at Midhula Farm Hut" loading="lazy" decoding="async" /><span><Instagram size={17} /> Explore farm photos</span></a>
               <a className="gallery-tile" href={INSTAGRAM_URL} target="_blank" rel="noreferrer"><img src={image.farm} alt="Aquarium and ornamental fish at Midhula Farm Hut" loading="lazy" decoding="async" /><span><Instagram size={17} /> View on Instagram</span></a>
@@ -339,7 +339,7 @@ function App() {
 
         <section className="care-section section-pad" id="care">
           <div className="container care-grid">
-            <div><div className="eyebrow"><span /> {tr("A GOOD HOME FOR EVERY FISH", "ഓരോ മത്സ്യത്തിനും നല്ലൊരു വീട്")}</div><h2>Care makes<br />the <em>difference.</em></h2><p className="care-lead">A healthy aquarium begins with the right environment. Keep these essentials in mind as you care for your aquatic companions.</p><a className="text-link" href={whatsappLink("Hello Midhula Farm Hut! I would like some advice about setting up and caring for my aquarium.")} target="_blank" rel="noreferrer">Ask us for guidance <ArrowUpRight size={16} /></a></div>
+            <div><div className="eyebrow"><span /> {tr("A GOOD HOME FOR EVERY FISH", "ഓരോ മത്സ്യത്തിനും നല്ലൊരു വീട്")}</div><h2>{tr("Care makes", "കരുതൽ നൽകുന്നു")}<br />{tr("the", "ഒരു")} <em>{tr("difference.", "വ്യത്യാസം.")}</em></h2><p className="care-lead">A healthy aquarium begins with the right environment. Keep these essentials in mind as you care for your aquatic companions.</p><a className="text-link" href={whatsappLink("Hello Midhula Farm Hut! I would like some advice about setting up and caring for my aquarium.")} target="_blank" rel="noreferrer">Ask us for guidance <ArrowUpRight size={16} /></a></div>
             <div className="care-list">
               <div><span>01</span><div><strong>Prepare the aquarium</strong><p>Cycle and prepare your tank before introducing fish.</p></div><Waves size={20} /></div>
               <div><span>02</span><div><strong>Check water quality</strong><p>Monitor temperature, pH and water conditions suitable for your species.</p></div><ShieldCheck size={20} /></div>
@@ -352,8 +352,8 @@ function App() {
         <section className="contact-section section-pad" id="contact">
           <div className="container contact-inner">
             <div className="eyebrow light"><span /> {tr("LET'S CONNECT", "നമുക്ക് ബന്ധപ്പെടാം")}</div>
-            <h2>Something caught<br />your <em>eye?</em></h2>
-            <p>Tell us what you're looking for. We're happy to help you find the right aquatic addition for your aquarium.</p>
+            <h2>{tr("Something caught", "എന്തെങ്കിലും")}<br />{tr("your", "നിങ്ങളുടെ")} <em>{tr("eye?", "ശ്രദ്ധയിൽപ്പെട്ടോ?")}</em></h2>
+            <p>{tr("Tell us what you're looking for. We're happy to help you find the right aquatic addition for your aquarium.", "നിങ്ങൾ അന്വേഷിക്കുന്നത് എന്താണെന്ന് ഞങ്ങളോട് പറയൂ. നിങ്ങളുടെ അക്വേറിയത്തിന് അനുയോജ്യമായ ജലജീവികളെ കണ്ടെത്താൻ ഞങ്ങൾ സന്തോഷത്തോടെ സഹായിക്കും.")}</p>
             <div className="contact-actions"><a className="button button-primary" href={whatsappLink("Hello Midhula Farm Hut! I'd like to enquire about your current fish collection. Please share the latest available varieties, actual specimen photos, prices and delivery or pickup options. My delivery PIN code (if applicable): [enter PIN code].")} target="_blank" rel="noreferrer"><MessageCircle size={17} /> {tr("Chat on WhatsApp", "വാട്സ്ആപ്പിൽ സംസാരിക്കൂ")} <ArrowUpRight size={16} /></a><a className="button button-glass" href={INSTAGRAM_URL} target="_blank" rel="noreferrer"><Instagram size={17} /> Instagram</a></div>
             <div className="contact-details"><div><MessageCircle size={17} /><span><small>WHATSAPP</small><strong><a href="tel:+918129120437">+91 81291 20437</a></strong></span></div><div><Instagram size={17} /><span><small>INSTAGRAM</small><strong>@midhula_farm_hut</strong></span></div><div><MapPin size={17} /><span><small>FARM LOCATION</small><strong><a href="https://www.google.com/maps/place/Midhula%2BFarm%2BHut/@10.3974253,76.3461262,857m/data=!3m2!1e3!4b1!4m6!3m5!1s0x3ba7f91940835a23:0x2cdafc117da5a927!8m2!3d10.3974253!4d76.3461262!16s%2Fg%2F11jdh34gzb" target="_blank" rel="noreferrer">Nooluvally, Thrissur · Get directions</a></strong></span></div><div><MessageCircle size={17} /><span><small>SECOND NUMBER</small><strong><a href="tel:+918606428768">+91 86064 28768</a></strong></span></div><div><MessageCircle size={17} /><span><small>EMAIL</small><strong><a href="mailto:midhulafarmhut@gmail.com">midhulafarmhut@gmail.com</a></strong></span></div></div>
           </div>
@@ -366,7 +366,7 @@ function App() {
           <p>A little world beneath the water.<br />Sharing the beauty of aquatic life.</p>
           <div className="footer-social"><a href={INSTAGRAM_URL} target="_blank" rel="noreferrer" aria-label="Instagram"><Instagram /></a><a href={YOUTUBE_URL} target="_blank" rel="noreferrer" aria-label="YouTube"><Youtube /></a><a href={whatsappLink("Hello Midhula Farm Hut! I'd like to make a general enquiry. Please let me know how I can help you with the details you need.")} target="_blank" rel="noreferrer" aria-label="WhatsApp"><MessageCircle /></a></div>
         </div>
-        <div className="container footer-bottom"><span>© {new Date().getFullYear()} Midhula Farm Hut. All rights reserved.</span><span>Made with care for aquatic life <span className="heart">♥</span></span><a href="#home">Back to top ↑</a></div>
+        <div className="container footer-bottom"><span>© {new Date().getFullYear()} Midhula Farm Hut. All rights reserved.</span><span>Made with care for aquatic life <span className="heart">♥</span></span><a href="#home">{tr("Back to top ↑", "മുകളിലേക്ക് ↑")}</a></div>
       </footer>
 
       {showBackToTop && <button className="back-to-top" type="button" onClick={() => window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" })} aria-label="Back to top"><ArrowUp size={19} /></button>}
