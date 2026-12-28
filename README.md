@@ -34,10 +34,10 @@ npm run preview
 
 ## Before publishing
 
-1. Replace `91XXXXXXXXXX` in `src/App.tsx` with the farm's WhatsApp number (country code + number, digits only).
+1. The primary WhatsApp number is configured as +91 81291 20437. Confirm this number with the business before production.
 2. Verify all product names, photos, availability and descriptions in `src/data/fish.ts`. The starter catalogue is illustrative and must be confirmed by the farm.
 3. Replace the sample image URLs with approved Midhula Farm Hut photographs.
-4. Update the YouTube channel URL and add the actual farm address / Google Maps link.
+4. The YouTube channel, farm address, map directions and email are prefilled from the business website. Confirm these details before production.
 5. Confirm all business contact details and shipping information.
 
 ## Deploy
