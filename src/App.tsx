@@ -154,6 +154,8 @@ function App() {
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
     document.documentElement.style.colorScheme = theme;
+    const themeColor = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+    themeColor?.setAttribute("content", theme === "dark" ? "#0c1f2e" : "#ffffff");
     try { window.localStorage.setItem("midhula-theme", theme); } catch { /* Theme still works for this visit. */ }
   }, [theme]);
 
