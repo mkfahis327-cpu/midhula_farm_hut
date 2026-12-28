@@ -204,3 +204,18 @@ html,body{background:#fff;color:var(--ink)}
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
 }
+
+/* Aquatic palette corrections for the actual footer and product dialog selectors. */
+.footer{background:#123f5a;color:#e8f6fd}
+.footer .brand-copy strong{color:#fff}
+.footer .brand-copy small,.footer-main>p{color:#c2e0ef}
+.footer .brand-mark{border-color:#78b9d8;color:#ffad68}
+.footer-social a{background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.18)}
+.footer-social a:hover{background:var(--goldfish);border-color:var(--goldfish)}
+.footer-bottom{border-color:rgba(220,242,252,.18);color:#c2e0ef}
+.footer-bottom a,.footer .heart{color:#ffad68}
+.fish-modal{background:#fff;color:#17364a}
+.modal-backdrop{background:rgba(10,48,72,.72)}
+.modal-close{background:#eaf6fd;color:#17658d}
+.modal-enquire{background:var(--goldfish);color:#fff}
+.modal-enquire:hover{background:var(--goldfish-dark)}
