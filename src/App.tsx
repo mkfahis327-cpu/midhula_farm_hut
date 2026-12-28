@@ -42,15 +42,17 @@ function FishPhoto({ fish, className = "", src }: { fish: FishType; className?: 
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeCategory, setActiveCategory] = useState("All fish");
+  const [availabilityFilter, setAvailabilityFilter] = useState("All status");
   const [search, setSearch] = useState("");
   const [selectedFish, setSelectedFish] = useState<FishType | null>(null);
   const [selectedPhoto, setSelectedPhoto] = useState(0);
 
   const filteredFish = useMemo(() => fishCollection.filter((fish) => {
     const matchesCategory = activeCategory === "All fish" || fish.category === activeCategory;
+    const matchesAvailability = availabilityFilter === "All status" || fish.availability === availabilityFilter;
     const matchesSearch = `${fish.name} ${fish.category} ${fish.description}`.toLowerCase().includes(search.trim().toLowerCase());
-    return matchesCategory && matchesSearch;
-  }), [activeCategory, search]);
+    return matchesCategory && matchesAvailability && matchesSearch;
+  }), [activeCategory, availabilityFilter, search]);
 
   useEffect(() => {
     if (!selectedFish) return;
@@ -87,7 +89,10 @@ function App() {
   const openFishDetails = (fish: FishType) => { setSelectedFish(fish); setSelectedPhoto(0); };
 
   const enquire = (fish: FishType) => {
-    window.open(whatsappLink(`Hello Midhula Farm Hut! I'm interested in ${fish.name}. Please share current availability, pricing and delivery details.`), "_blank", "noopener,noreferrer");
+    const request = fish.availability === "Currently unavailable"
+      ? `I understand ${fish.name} is currently unavailable. Please let me know when it may be available again.`
+      : `I'm interested in ${fish.name}. Please share current availability, pricing and delivery details.`;
+    window.open(whatsappLink(`Hello Midhula Farm Hut! ${request}`), "_blank", "noopener,noreferrer");
   };
 
   return (
@@ -158,9 +163,16 @@ function App() {
               <div className="filter-list">
                 {fishCategories.map((category) => <button type="button" key={category} className={activeCategory === category ? "filter-chip active" : "filter-chip"} aria-pressed={activeCategory === category} onClick={() => setActiveCategory(category)}>{category}</button>)}
               </div>
-              <label className="search-box"><Search size={17} /><input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search fish..." aria-label="Search fish" />{search && <button type="button" onClick={() => setSearch("")} aria-label="Clear search"><X size={15} /></button>}</label>
+              <div className="catalogue-controls">
+                <label className="availability-filter">Stock status
+                  <select value={availabilityFilter} onChange={(event) => setAvailabilityFilter(event.target.value)} aria-label="Filter by stock status">
+                    <option>All status</option><option>Enquire</option><option>Limited</option><option>Currently unavailable</option>
+                  </select>
+                </label>
+                <label className="search-box"><Search size={17} /><input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search fish..." aria-label="Search fish" />{search && <button type="button" onClick={() => setSearch("")} aria-label="Clear search"><X size={15} /></button>}</label>
+              </div>
             </div>
-            <p className="results-count" role="status" aria-live="polite">Showing {filteredFish.length} {filteredFish.length === 1 ? "result" : "results"}{activeCategory !== "All fish" ? ` in ${activeCategory}` : ""}{search.trim() ? ` for “${search.trim()}”` : ""}.</p>
+            <p className="results-count" role="status" aria-live="polite">Showing {filteredFish.length} {filteredFish.length === 1 ? "result" : "results"}{activeCategory !== "All fish" ? ` in ${activeCategory}` : ""}{availabilityFilter !== "All status" ? ` · ${availabilityFilter}` : ""}{search.trim() ? ` for “${search.trim()}”` : ""}.</p>
             <div className="fish-grid" aria-label="Fish catalogue results">
               {filteredFish.map((fish) => <article className="fish-card" key={fish.id}>
                 <button className="fish-image-button" onClick={() => openFishDetails(fish)} aria-label={`View ${fish.name} details`}>
@@ -168,13 +180,13 @@ function App() {
                   <span className="fish-tag">{fish.tag}</span><span className="image-arrow"><ArrowUpRight size={18} /></span>
                 </button>
                 <div className="fish-card-body">
-                  <div className="fish-meta"><span>{fish.category}</span><span className={fish.availability === "Limited" ? "availability limited" : "availability"}>{fish.availability}</span></div>
+                  <div className="fish-meta"><span>{fish.category}</span><span className={`availability ${fish.availability === "Limited" ? "limited" : fish.availability === "Currently unavailable" ? "unavailable" : ""}`}>{fish.availability}</span></div>
                   <h3>{fish.name}</h3><p>{fish.description}</p>
                   <div className="fish-card-bottom"><strong>{fish.price}</strong><button onClick={() => enquire(fish)}>Enquire <ArrowUpRight size={15} /></button></div>
                 </div>
               </article>)}
             </div>
-            {filteredFish.length === 0 && <div className="empty-state"><Fish size={30} /><h3>No fish found</h3><p>Try another name or category.</p><button className="text-link" onClick={() => { setSearch(""); setActiveCategory("All fish"); }}>Clear filters <ArrowRight size={15} /></button></div>}
+            {filteredFish.length === 0 && <div className="empty-state"><Fish size={30} /><h3>No fish found</h3><p>Try another name or category.</p><button className="text-link" onClick={() => { setSearch(""); setActiveCategory("All fish"); setAvailabilityFilter("All status"); }}>Clear filters <ArrowRight size={15} /></button></div>}
             <p className="catalogue-note">Availability and pricing may change. Please contact us to confirm current stock before placing an order.</p>
           </div>
         </section>
@@ -263,7 +275,7 @@ function App() {
             <div className="eyebrow"><span /> {selectedFish.category}</div>
             <h2 id="fish-modal-title">{selectedFish.name}</h2>
             <p>{selectedFish.description}</p>
-            <div className="detail-facts"><div><span>Collection</span><strong>{selectedFish.tag}</strong></div><div><span>Availability</span><strong className={selectedFish.availability === "Limited" ? "detail-limited" : ""}>{selectedFish.availability}</strong></div></div>
+            <div className="detail-facts"><div><span>Collection</span><strong>{selectedFish.tag}</strong></div><div><span>Availability</span><strong className={selectedFish.availability === "Limited" ? "detail-limited" : selectedFish.availability === "Currently unavailable" ? "detail-unavailable" : ""}>{selectedFish.availability}</strong></div></div>
             <div className="modal-price"><span className="detail-price-label">Listed price</span><strong>{selectedFish.price}</strong></div>
             <p className="detail-note">Price and stock can change. Please confirm the exact specimen, current price and delivery options with the farm.</p>
             <button className="button button-primary modal-enquire" onClick={() => enquire(selectedFish)}><MessageCircle size={17} /> Ask about this fish <ArrowUpRight size={16} /></button>
