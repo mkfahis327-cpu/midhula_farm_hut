@@ -5,7 +5,7 @@ This phase prepares the static website for a real business launch while keeping 
 ## Delivered in the repository
 
 - Automated catalogue validation for required product fields, unique IDs, supported availability values and HTTPS image URLs.
-- A guard that prevents a representative catalogue image from being silently marked as an approved farm photograph.
+- A required explicit illustrative/approved-photo flag on every catalogue entry; business approval is still a manual sign-off.
 - Business metadata and enquiry-integration checks.
 - CI checks for content validation, TypeScript/Vite production output, domain-aware canonical metadata, sitemap and robots directives.
 - Hosting presets for Vercel and Netlify, plus the production `SITE_URL` environment-variable workflow.
