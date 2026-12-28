@@ -116,3 +116,91 @@
 .back-to-top:focus-visible{outline:3px solid #45bda7;outline-offset:3px}
 @media(max-width:760px){.back-to-top{right:15px;bottom:72px;width:43px;height:43px}}
 @media(prefers-reduced-motion:reduce){.back-to-top{transition:none}}
+
+
+/* Phase 2 – Aquatic visual identity
+   Palette balance: 60% clean white, 30% sky blue, 10% goldfish orange. */
+:root{
+  --ink:#17364a;
+  --muted:#627d8d;
+  --deep:#123f5a;
+  --deep2:#1c6386;
+  --aqua:#65b9e8;
+  --mint:#d9effb;
+  --paper:#ffffff;
+  --line:#d8e8f1;
+  --sky:#eaf6fd;
+  --sky-strong:#bfe4f8;
+  --sky-blue:#58afe0;
+  --goldfish:#f28a3b;
+  --goldfish-dark:#d96b22;
+}
+html,body{background:#fff;color:var(--ink)}
+.announcement{background:#17658d;color:#eaf7ff}
+.announcement-dot,.eyebrow span{background:var(--goldfish)}
+.announcement-right{color:#d2efff}
+.header{background:rgba(255,255,255,.97);border-bottom:1px solid #d7eaf5}
+.brand-mark{border-color:#b9dced;color:#2587b9}
+.brand-copy strong{color:#173e57}
+.brand-copy small{color:#6d91a5}
+.nav-links>a{color:#496b7d}
+.nav-links>a:hover{color:var(--goldfish-dark)}
+.header-cta,.nav-mobile-cta{background:var(--goldfish);color:#fff;border-radius:4px}
+.header-cta:hover,.nav-mobile-cta:hover{background:var(--goldfish-dark)}
+.hero{background:#17658d}
+.hero-overlay{background:linear-gradient(90deg,rgba(13,67,99,.88) 0%,rgba(22,105,150,.65) 48%,rgba(20,112,158,.12) 100%),linear-gradient(0deg,rgba(13,67,99,.25),transparent 35%)}
+.hero h1 em,.section-heading h2 em,.intro-grid h2 em,.farm-copy h2 em,.about-heading h2 em,.care-grid h2 em,.contact-inner h2 em{color:#ffad68}
+.hero-actions .button-primary,.button-primary{background:var(--goldfish);color:#fff}
+.hero-actions .button-primary:hover,.button-primary:hover{background:var(--goldfish-dark)}
+.button-glass{border-color:rgba(255,255,255,.55);background:rgba(255,255,255,.1)}
+.hero-index span{background:var(--goldfish)}
+.intro-section,.about-section,.care-section{background:#fff}
+.intro-copy p,.about-copy p,.care-lead,.section-heading>p{color:#607c8d}
+.text-link{color:#187fae}
+.intro-stats,.values-row,.care-list{border-color:#d8e8f1}
+.stat-icon{border-color:#c6e5f5;color:#2187b7}
+.fish-section,.gallery-section{background:var(--sky)}
+.filter-chip{border-color:#c7e1ef;background:#fff;color:#416a80;border-radius:3px}
+.filter-chip.active,.filter-chip:hover{background:#258fc1;color:#fff;border-color:#258fc1}
+.search-box{border-color:#c9e2ef;background:#fff;color:#5486a0;border-radius:3px}
+.search-box input{color:#17364a}
+.fish-card{background:#fff;border:1px solid #dcebf3;box-shadow:0 8px 24px rgba(30,103,143,.045)}
+.fish-card:hover{box-shadow:0 18px 35px rgba(30,103,143,.13)}
+.fish-image-button{background:#d7effb}
+.fish-tag{background:var(--goldfish);color:#fff;border-radius:2px}
+.image-arrow{background:var(--goldfish);color:#fff}
+.fish-card h3,.empty-state h3{color:#1b4962}
+.fish-card-bottom button,.availability{color:#2186b4}
+.availability.limited{color:#c96d29}
+.availability.limited:before{background:var(--goldfish)}
+.farm-section{background:#dff2fc;color:#173e57}
+.farm-photo-wrap:before{border-color:#76bfe4}
+.photo-caption{background:var(--goldfish);color:#fff}
+.farm-copy h2 em{color:#167eae}
+.farm-copy>p,.farm-note{color:#54778c}
+.farm-note{border-color:#b9dceb}
+.farm-note svg{color:#1686b8}
+.button-light{background:#fff;color:#1b668a;border:1px solid #b9dced}
+.gallery-tile{background:#bfe4f8}
+.gallery-tile>span:not(.youtube-mark){background:rgba(20,91,128,.88)}
+.gallery-dark{background:#17658d;color:#fff}
+.youtube-mark{background:var(--goldfish);color:#fff}
+.gallery-dark small{color:#d4efff}
+.care-list>div>span,.care-list svg{color:#258cba}
+.care-list strong{color:#244f68}
+.care-list p{color:#668397}
+.contact-section{background:#17658d;color:#fff}
+.contact-section .button-primary{background:var(--goldfish);color:#fff}
+.contact-section .button-glass{border-color:rgba(255,255,255,.6)}
+.site-footer{background:#123f5a;color:#e8f6fd}
+.site-footer a:hover{color:#ffad68}
+.floating-whatsapp{background:var(--goldfish);color:#fff}
+.floating-whatsapp:hover{background:var(--goldfish-dark)}
+.back-to-top{border-color:#b9dced;background:#fff;color:#17658d}
+.back-to-top:hover{background:var(--goldfish);color:#fff;border-color:var(--goldfish)}
+.photo-disclaimer{background:rgba(20,91,128,.9);color:#fff}
+.modal{background:#fff;color:#17364a}
+.modal-close{background:#eaf6fd;color:#17658d}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+}
