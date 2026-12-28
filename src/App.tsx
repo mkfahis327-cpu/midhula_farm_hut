@@ -171,10 +171,12 @@ function App() {
           <div className="container">
             <div className="section-heading"><div><div className="eyebrow"><span /> A GLIMPSE OF OUR WORLD</div><h2>Life in <em>colour.</em></h2></div><a className="text-link" href={INSTAGRAM_URL} target="_blank" rel="noreferrer">Follow on Instagram <Instagram size={16} /></a></div>
             <div className="gallery-grid">
-              <a className="gallery-tile gallery-large" href={INSTAGRAM_URL} target="_blank" rel="noreferrer"><img src={image.aquarium} alt="Aquatic life in an aquarium" loading="lazy" /><span><Instagram size={17} /> View on Instagram</span></a>
-              <a className="gallery-tile" href={INSTAGRAM_URL} target="_blank" rel="noreferrer"><img src={image.plants} alt="Aquatic plants" loading="lazy" /><span><Instagram size={17} /> Explore more</span></a>
+              <a className="gallery-tile gallery-large" href={INSTAGRAM_URL} target="_blank" rel="noreferrer"><img src={image.aquarium} alt="Ponds and aquatic life at Midhula Farm Hut" loading="lazy" decoding="async" /><span><Instagram size={17} /> Explore farm photos</span></a>
+              <a className="gallery-tile" href={INSTAGRAM_URL} target="_blank" rel="noreferrer"><img src={image.farm} alt="Aquarium and ornamental fish at Midhula Farm Hut" loading="lazy" decoding="async" /><span><Instagram size={17} /> View on Instagram</span></a>
+              <a className="gallery-tile" href={INSTAGRAM_URL} target="_blank" rel="noreferrer"><img src={image.hero} alt="Ornamental fish featured by Midhula Farm Hut" loading="lazy" decoding="async" /><span><Instagram size={17} /> See more fish</span></a>
               <a className="gallery-tile gallery-dark" href={YOUTUBE_URL} target="_blank" rel="noreferrer"><span className="youtube-mark"><Play size={22} fill="currentColor" /></span><strong>Watch our<br />aquatic world.</strong><small>VISIT OUR VIDEO CHANNEL <ArrowUpRight size={13} /></small></a>
             </div>
+            <p className="gallery-note">A selection of photos from Midhula Farm Hut. Follow our Instagram for the latest fish, farm updates and new arrivals.</p>
           </div>
         </section>
 
