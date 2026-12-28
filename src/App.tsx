@@ -182,7 +182,7 @@ function App() {
                 <div className="fish-card-body">
                   <div className="fish-meta"><span>{fish.category}</span><span className={`availability ${fish.availability === "Limited" ? "limited" : fish.availability === "Currently unavailable" ? "unavailable" : ""}`}>{fish.availability}</span></div>
                   <h3>{fish.name}</h3><p>{fish.description}</p>
-                  <div className="fish-card-bottom"><strong>{fish.price}</strong><button onClick={() => enquire(fish)}>Enquire <ArrowUpRight size={15} /></button></div>
+                  <div className="fish-card-bottom"><strong>{fish.price}</strong><button onClick={() => enquire(fish)}>{fish.availability === "Currently unavailable" ? "Ask when available" : "Enquire"} <ArrowUpRight size={15} /></button></div>
                 </div>
               </article>)}
             </div>
@@ -278,7 +278,7 @@ function App() {
             <div className="detail-facts"><div><span>Collection</span><strong>{selectedFish.tag}</strong></div><div><span>Availability</span><strong className={selectedFish.availability === "Limited" ? "detail-limited" : selectedFish.availability === "Currently unavailable" ? "detail-unavailable" : ""}>{selectedFish.availability}</strong></div></div>
             <div className="modal-price"><span className="detail-price-label">Listed price</span><strong>{selectedFish.price}</strong></div>
             <p className="detail-note">Price and stock can change. Please confirm the exact specimen, current price and delivery options with the farm.</p>
-            <button className="button button-primary modal-enquire" onClick={() => enquire(selectedFish)}><MessageCircle size={17} /> Ask about this fish <ArrowUpRight size={16} /></button>
+            <button className="button button-primary modal-enquire" onClick={() => enquire(selectedFish)}><MessageCircle size={17} /> {selectedFish.availability === "Currently unavailable" ? "Ask when available" : "Ask about this fish"} <ArrowUpRight size={16} /></button>
           </div>
         </div>
       </div>}
