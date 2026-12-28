@@ -48,4 +48,4 @@ This is a static showcase and enquiry website. Product availability is indicativ
 
 ## Continuous integration
 
-GitHub Actions runs the production build on pushes and pull requests targeting `main` or `master`.
+GitHub Actions runs the production build on pushes and pull requests targeting `main` or `master`. The workflow uses npm install so a lockfile is not required for this starter commit.
