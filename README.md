@@ -15,7 +15,7 @@ A responsive, static React website MVP for Midhula Farm Hut.
 - Instagram and YouTube links
 - Responsive sticky header, keyboard-accessible mobile navigation and shared footer
 - Floating WhatsApp contact and scroll-aware back-to-top control
-- Search-engine metadata, social sharing previews and LocalBusiness structured data
+- Search-engine metadata, social sharing previews, LocalBusiness structured data and domain-aware sitemap generation
 - Prioritised hero image loading, lazy-loaded supporting photography and responsive catalogue image sizing
 - No backend, database, authentication, cart or checkout
 
