@@ -891,3 +891,45 @@ html[data-theme="dark"] .results-count{background:#142f3d;border-color:#2a4653;c
  .catalogue-controls{grid-template-columns:1fr}
  .catalogue-controls .search-box{grid-column:auto;grid-row:auto}
 }
+
+
+/* Final card/header polish: one contact CTA and squared fish photography */
+.header-cta{display:inline-flex;align-items:center;justify-content:center;white-space:nowrap}
+.nav-mobile-cta{display:none!important}
+.fish-image-button{
+  height:clamp(190px,21vw,270px);
+  aspect-ratio:1.45/1;
+  border-radius:10px;
+  overflow:hidden;
+  margin:0;
+  background:#e3eeea;
+}
+.fish-image-button .fish-photo,
+.fish-image-button .fish-photo>img{
+  border-radius:10px;
+}
+.fish-image-button .fish-tag{top:12px;left:12px}
+.fish-image-button .image-arrow{right:12px;bottom:12px}
+.fish-card{padding:10px;border-radius:17px;overflow:hidden}
+.fish-card-body{padding:17px 10px 10px}
+@media(max-width:760px){
+  .header{gap:8px}
+  .header-actions{display:flex;align-items:center;gap:6px;margin-left:auto}
+  .header-actions .header-cta{
+    display:inline-flex;
+    padding:0 11px;
+    min-height:38px;
+    gap:5px;
+    font-size:9px;
+  }
+  .header-actions .header-cta svg{width:13px;height:13px}
+  .menu-toggle{flex:0 0 auto}
+  .nav-links .nav-mobile-cta{display:none!important}
+  .fish-image-button{height:clamp(150px,34vw,210px);aspect-ratio:1.35/1;border-radius:9px}
+  .fish-card{padding:7px;border-radius:14px}
+  .fish-card-body{padding:13px 7px 8px}
+}
+@media(max-width:390px){
+  .header-actions .header-cta{padding:0 8px;font-size:8px}
+  .fish-image-button{height:210px;aspect-ratio:1.35/1}
+}
