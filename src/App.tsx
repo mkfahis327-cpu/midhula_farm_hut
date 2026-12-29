@@ -223,7 +223,7 @@ function App() {
 
       <header className="header">
         <a className="brand" href="#home" onClick={closeMenu} aria-label={tr("Midhula Farm Hut home", "മിധുല ഫാം ഹട്ട് ഹോം")}>
-          <img className="brand-logo" src="/midhula-logo.svg?v=2" alt="" />
+          <img className="brand-logo" src="/midhula-logo.svg?v=4" alt="" />
           <span className="brand-copy"><strong>MIDHULA</strong><small>{tr("FARM HUT · AQUATIC LIFE", "ഫാം ഹട്ട് · ജലജീവികൾ")}</small></span>
         </a>
         <nav id="primary-navigation" className={`nav-links ${menuOpen ? "nav-open" : ""}`} aria-label={tr("Main navigation", "പ്രധാന നാവിഗേഷൻ")}>
@@ -379,7 +379,7 @@ function App() {
 
       <footer className="footer">
         <div className="container footer-main">
-          <a className="brand footer-brand" href="#home"><img className="brand-logo" src="/midhula-logo.svg?v=2" alt="" /><span className="brand-copy"><strong>MIDHULA</strong><small>FARM HUT · AQUATIC LIFE</small></span></a>
+          <a className="brand footer-brand" href="#home"><img className="brand-logo" src="/midhula-logo.svg?v=4" alt="" /><span className="brand-copy"><strong>MIDHULA</strong><small>FARM HUT · AQUATIC LIFE</small></span></a>
           <p>{tr("A little world beneath the water.", "ജലത്തിനടിയിലെ മനോഹര ലോകം.")}<br />{tr("Sharing the beauty of aquatic life.", "ജലജീവികളുടെ സൗന്ദര്യം പങ്കിടുന്നു.")}</p>
           <div className="footer-social"><a href={INSTAGRAM_URL} target="_blank" rel="noreferrer" aria-label={tr("Instagram", "ഇൻസ്റ്റഗ്രാം")}><Instagram /></a><a href={YOUTUBE_URL} target="_blank" rel="noreferrer" aria-label={tr("YouTube", "യൂട്യൂബ്")}><Youtube /></a><a href={whatsappLink("Hello Midhula Farm Hut! I'd like to make a general enquiry. Please let me know how I can help you with the details you need.")} target="_blank" rel="noreferrer" aria-label={tr("WhatsApp", "വാട്സ്ആപ്പ്")}><MessageCircle /></a></div>
         </div>
