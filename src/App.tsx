@@ -228,7 +228,6 @@ function App() {
         </a>
         <nav id="primary-navigation" className={`nav-links ${menuOpen ? "nav-open" : ""}`} aria-label={tr("Main navigation", "പ്രധാന നാവിഗേഷൻ")}>
           {navLinks.map(([label, href]) => <a key={href} href={href} onClick={closeMenu}>{label}</a>)}
-          <a className="nav-mobile-cta" href="#contact" onClick={closeMenu}>{tr("Talk to us", "ഞങ്ങളോട് സംസാരിക്കൂ")} <ArrowUpRight size={15} /></a>
         </nav>
         <div className="header-actions"><button className="language-toggle" type="button" onClick={() => setLanguage((current) => current === "en" ? "ml" : "en")} aria-label={tr("Switch to Malayalam", "Switch to English")} title={tr("Switch language", "ഭാഷ മാറ്റുക")}>{language === "en" ? "മലയാളം" : "English"}</button><button className="theme-toggle" type="button" onClick={() => setTheme((current) => current === "light" ? "dark" : "light")} aria-label={`Switch to ${theme === "light" ? "dark" : "light"} theme`} aria-pressed={theme === "dark"} title={`Switch to ${theme === "light" ? "dark" : "light"} theme`}>{theme === "light" ? <Moon size={17} /> : <Sun size={17} />}<span>{theme === "light" ? "Dark" : "Light"}</span></button><a className="header-cta" href="#contact">{tr("Let’s talk", "സംസാരിക്കാം")} <ArrowUpRight size={15} /></a></div>
         <button ref={menuToggleRef} className="menu-toggle" type="button" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? "Close navigation" : "Open navigation"} aria-expanded={menuOpen} aria-controls="primary-navigation">
