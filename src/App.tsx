@@ -279,11 +279,14 @@ function App() {
               <p>{tr("Every aquarium has a story. Find the aquatic life that belongs in yours.", "ഓരോ അക്വേറിയത്തിനും ഒരു കഥയുണ്ട്. നിങ്ങളുടെ അക്വേറിയത്തിന് അനുയോജ്യമായ ജലജീവികളെ കണ്ടെത്തൂ.")}</p>
             </div>
             <div className="catalogue-toolbar">
-              <div className="filter-list" role="group" aria-label={tr("Filter fish by category", "വിഭാഗം അനുസരിച്ച് മത്സ്യങ്ങളെ ഫിൽട്ടർ ചെയ്യുക")}>
+              <div className="catalogue-category-group">
+                <div className="catalogue-group-heading"><span>{tr("BROWSE BY CATEGORY", "വിഭാഗം തിരഞ്ഞെടുക്കൂ")}</span><small>{tr("Choose a type to narrow your search", "ഇനങ്ങൾ തിരഞ്ഞെടുത്ത് പട്ടിക ചുരുക്കാം")}</small></div>
+                <div className="filter-list" role="group" aria-label={tr("Filter fish by category", "വിഭാഗം അനുസരിച്ച് മത്സ്യങ്ങളെ ഫിൽട്ടർ ചെയ്യുക")}>
                 {fishCategories.map((category) => {
                   const count = category === "All fish" ? fishCollection.length : categoryCounts[category] ?? 0;
                   return <button type="button" key={category} className={activeCategory === category ? "filter-chip active" : "filter-chip"} aria-pressed={activeCategory === category} onClick={() => setActiveCategory(category)}>{categoryLabel(category)}<span className="filter-count">{count}</span></button>;
                 })}
+                </div>
               </div>
               <div className="catalogue-controls">
                 <label className="availability-filter">{tr("Stock status", "ലഭ്യത")}
