@@ -977,3 +977,67 @@ html[data-theme="dark"] .results-count{background:#142f3d;border-color:#2a4653;c
     clip-path:inset(0 round 14px);
   }
 }
+
+
+/* Phase 4 – Step 8: make the product detail dialog fully scrollable on phones.
+   Keep the backdrop within the visual viewport and allow the entire dialog,
+   including the enquiry button, to be reached by touch scrolling. */
+@media (max-width: 760px) {
+  .modal-backdrop {
+    display: flex !important;
+    align-items: flex-start !important;
+    justify-content: center !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    padding: max(12px, env(safe-area-inset-top)) 12px max(20px, env(safe-area-inset-bottom)) !important;
+    overscroll-behavior-y: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .fish-modal {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    width: 100% !important;
+    max-width: 460px !important;
+    height: auto !important;
+    max-height: none !important;
+    min-height: 0 !important;
+    margin: 0 auto !important;
+    overflow: visible !important;
+    border-radius: 18px !important;
+  }
+
+  .modal-gallery {
+    flex: none !important;
+    min-height: 0 !important;
+  }
+
+  .fish-modal-photo {
+    display: block;
+    width: 100%;
+    height: clamp(190px, 58vw, 250px) !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    flex: none !important;
+  }
+
+  .fish-modal-photo .fish-photo-fallback {
+    min-height: 0 !important;
+    height: 100%;
+  }
+
+  .modal-content {
+    min-height: 0 !important;
+    padding: 22px 20px max(26px, env(safe-area-inset-bottom)) !important;
+    overflow: visible !important;
+  }
+
+  .modal-content h2 {
+    font-size: clamp(27px, 7vw, 34px) !important;
+    line-height: 1.18;
+  }
+
+  .modal-enquire {
+    margin-bottom: 4px;
+  }
+}
