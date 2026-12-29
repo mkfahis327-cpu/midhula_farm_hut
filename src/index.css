@@ -950,3 +950,30 @@ html[data-theme="dark"] .results-count{background:#142f3d;border-color:#2a4653;c
     border-radius:14px;
   }
 }
+
+
+/* Phase 4 – Step 7: enforce rectangular fish photography on all breakpoints.
+   Clip the image wrapper as well as the image so inherited/legacy styles
+   cannot turn product photos into oval or pill shapes. */
+.fish-grid .fish-card .fish-image-button{
+  display:block;
+  width:100%;
+  height:clamp(190px,21vw,270px);
+  aspect-ratio:auto;
+  border-radius:14px!important;
+  overflow:hidden;
+  clip-path:inset(0 round 14px);
+}
+.fish-grid .fish-card .fish-image-button .fish-photo,
+.fish-grid .fish-card .fish-image-button .fish-photo>img,
+.fish-grid .fish-card .fish-image-button>img{
+  border-radius:14px!important;
+  clip-path:inset(0 round 14px);
+}
+@media(max-width:760px){
+  .fish-grid .fish-card .fish-image-button{
+    height:clamp(150px,34vw,210px);
+    border-radius:14px!important;
+    clip-path:inset(0 round 14px);
+  }
+}
