@@ -1,0 +1,14 @@
+feature,area,priority,original,clone,notes
+Responsive public storefront,core,must,yes,yes,Desktop tablet mobile
+Browse fish listings,discovery,must,yes,yes,Existing eight entries
+Category filter,discovery,must,yes,yes,Active state and counts
+Search listings,discovery,must,yes,yes,Search name category tags description
+Availability filter,discovery,must,yes,yes,Enquire limited unavailable
+Sort listings,discovery,should,yes,yes,Featured alphabetical category
+Product detail dialog,conversion,must,yes,yes,Keyboard accessible
+WhatsApp enquiry,conversion,must,yes,yes,Listing-aware message
+Theme toggle,preferences,should,yes,yes,Light and dark
+English Malayalam toggle,preferences,should,yes,yes,Translations
+Gallery and social links,trust,should,yes,yes,Instagram and YouTube
+Actual specimen photos,content,must,no,partial,Awaiting farm-approved photos
+Live stock and checkout,commerce,could,no,skip,Not part of static MVP
